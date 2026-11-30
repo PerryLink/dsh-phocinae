@@ -7,3 +7,4 @@ dev/
 # path, so it must never be committed.
 release.mjs
 .tmp/
+coverage/
