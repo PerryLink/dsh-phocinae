@@ -6,3 +6,4 @@ dev/
 # Local release driver: it reads the workspace's plaintext credential file by
 # path, so it must never be committed.
 release.mjs
+.tmp/
