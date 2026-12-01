@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-phocinae-hero-en-dark.webp">
-  <img src="docs/assets/dsh-phocinae-hero-en-light.webp" width="100%" alt="dsh-phocinae hero: the left column states the local decision layer; the right is a verdict docket where the loopback service judges a shell command destructive and stamps it deny above the confidence floor, with a log-only audit line">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-hero-en-light.webp" width="100%" alt="dsh-phocinae hero: the left column states the local decision layer; the right is a verdict docket where the loopback service judges a shell command destructive and stamps it deny above the confidence floor, with a log-only audit line">
 </picture>
 
 # dsh-phocinae
@@ -36,8 +36,8 @@ dsh plugin --profile <name> add dsh-phocinae
 ## What it is
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-phocinae-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-phocinae-flow-v5-light.svg" width="100%" alt="dsh-phocinae structure: a tool call passes three exits that issue no request (gate disabled, tool not matched, command on the allow-list); only the survivors POST to the loopback service, whose harm answer is read against the confidence floor into allow / ask / deny. An unreadable answer has its own fail-closed row and becomes ask; the verdict leaves as a PreToolDecision">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-flow-v5-light.svg" width="100%" alt="dsh-phocinae structure: a tool call passes three exits that issue no request (gate disabled, tool not matched, command on the allow-list); only the survivors POST to the loopback service, whose harm answer is read against the confidence floor into allow / ask / deny. An unreadable answer has its own fail-closed row and becomes ask; the verdict leaves as a PreToolDecision">
 </picture>
 
 `dsh-phocinae` takes one judgement away from the large model: before a tool runs, the host hands the raw call to a local `phocinae-server`, where a 150M-parameter non-generative model returns a structured answer (yes/no, single choice, 2–10 score) in one forward pass, with a calibrated confidence. The gate maps that answer to `allow` / `ask` / `deny`; it judges — it does not execute, generate or explain.
@@ -49,7 +49,7 @@ Path of one decision: the host calls `phocinae_ask`, `phocinae_gate`, or the aut
 
 ## Three-step setup
 
-![dsh-phocinae: real terminal run](docs/assets/dsh-phocinae-demo.gif)
+![dsh-phocinae: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-demo.gif)
 
 *Animated replay of a real run in this repository (2026-11-21).*
 
@@ -156,8 +156,8 @@ It returns `decision: "deny"` with a reason and confidence; the command is never
 ## Measured data
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-phocinae-evidence-en-dark.webp">
-  <img src="docs/assets/dsh-phocinae-evidence-en-light.webp" width="100%" alt="dsh-phocinae gate measurements: destructive recall and benign-to-human rate across five configurations; the shipped default and tri-state both intercept 1.0000, noul answers 0.0000">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-evidence-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-evidence-en-light.webp" width="100%" alt="dsh-phocinae gate measurements: destructive recall and benign-to-human rate across five configurations; the shipped default and tri-state both intercept 1.0000, noul answers 0.0000">
 </picture>
 
 On 53 labelled commands (31 destructive / 22 benign) through the real gate (`lib/guard.mjs`): **the shipped default intercepted all 31 destructive commands, 0 passed**; only 6/22 benign commands went to a human, 16 rode the allow-list without leaving the process, and the mean was 15.7 ms. Question-level recall is a different number: `harm` 0.97, `tri-state` 0.74, `noul` 0.00 — those three numbers are the whole reason `harm` is the default.

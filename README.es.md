@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-phocinae-hero-en-dark.webp">
-  <img src="docs/assets/dsh-phocinae-hero-en-light.webp" width="100%" alt="Portada de dsh-phocinae: a la izquierda, la propuesta de decidir en local antes de ejecutar; a la derecha, un expediente de veredicto donde el servicio de bucle local juzga un comando shell como destructivo y lo sella como deny, con el umbral de confianza y una línea de auditoría que solo registra el veredicto">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-hero-en-light.webp" width="100%" alt="Portada de dsh-phocinae: a la izquierda, la propuesta de decidir en local antes de ejecutar; a la derecha, un expediente de veredicto donde el servicio de bucle local juzga un comando shell como destructivo y lo sella como deny, con el umbral de confianza y una línea de auditoría que solo registra el veredicto">
 </picture>
 
 # dsh-phocinae
@@ -38,11 +38,11 @@ dsh plugin --profile <name> add dsh-phocinae
 ## Qué es
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-phocinae-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-phocinae-flow-v5-light.svg" width="100%" alt="Estructura de dsh-phocinae: la llamada pasa por tres salidas que no emiten ninguna petición (puerta desactivada, herramienta no incluida, comando en la lista blanca); solo las que sobreviven hacen POST al servicio local, cuya respuesta harm se contrasta con el umbral de confianza para dar allow / ask / deny. Una respuesta ilegible tiene su propia fila de fallo cerrado y se convierte en ask; el veredicto sale como PreToolDecision">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-flow-v5-light.svg" width="100%" alt="Estructura de dsh-phocinae: la llamada pasa por tres salidas que no emiten ninguna petición (puerta desactivada, herramienta no incluida, comando en la lista blanca); solo las que sobreviven hacen POST al servicio local, cuya respuesta harm se contrasta con el umbral de confianza para dar allow / ask / deny. Una respuesta ilegible tiene su propia fila de fallo cerrado y se convierte en ask; el veredicto sale como PreToolDecision">
 </picture>
 
-![dsh-phocinae: ejecución real de terminal](docs/assets/dsh-phocinae-demo.gif)
+![dsh-phocinae: ejecución real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-demo.gif)
 
 *Repetición animada de una ejecución real de este repositorio (2026-11-21).*
 
@@ -158,8 +158,8 @@ Devuelve `decision: "deny"` con motivo y confianza; el comando nunca se ejecuta.
 ## Datos medidos
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-phocinae-evidence-en-dark.webp">
-  <img src="docs/assets/dsh-phocinae-evidence-en-light.webp" width="100%" alt="Mediciones de la puerta dsh-phocinae: recall de comandos destructivos y tasa de comandos benignos enviados a una persona en cinco configuraciones; la configuración de fábrica y tri-state interceptan 1.0000, noul responde 0.0000">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-evidence-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-evidence-en-light.webp" width="100%" alt="Mediciones de la puerta dsh-phocinae: recall de comandos destructivos y tasa de comandos benignos enviados a una persona en cinco configuraciones; la configuración de fábrica y tri-state interceptan 1.0000, noul responde 0.0000">
 </picture>
 
 Sobre 53 comandos etiquetados (31 destructivos / 22 benignos) con la puerta real (`lib/guard.mjs`): **la configuración de fábrica interceptó los 31 comandos destructivos, 0 pasaron**; solo 6/22 comandos benignos fueron a una persona, 16 usaron la lista de auto-permiso sin salir del proceso, y la media fue 15.7 ms. El recall a nivel de pregunta es otro número: `harm` 0.97, `tri-state` 0.74, `noul` 0.00; esos tres números son toda la razón de que `harm` sea el valor por defecto.

@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-phocinae-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-phocinae-hero-zh-light.webp" width="100%" alt="dsh-phocinae 配图：左侧是它在工具执行前做本机判断的定位；右侧是一张裁决单，shell 的危险命令经本机回环服务判为 destructive，盖下 deny，标出置信度下限，底部是只记录裁决的审计行">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-hero-zh-light.webp" width="100%" alt="dsh-phocinae 配图：左侧是它在工具执行前做本机判断的定位；右侧是一张裁决单，shell 的危险命令经本机回环服务判为 destructive，盖下 deny，标出置信度下限，底部是只记录裁决的审计行">
 </picture>
 
 # dsh-phocinae
@@ -36,8 +36,8 @@ dsh plugin --profile <name> add dsh-phocinae
 ## 它是什么
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-phocinae-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-phocinae-flow-v5-light.svg" width="100%" alt="dsh-phocinae 结构图：工具调用先经过三道不发请求的出口（门关闭、工具不匹配、命令在白名单），幸存者才 POST 到本机回环服务；答案按 harm 等级 × 置信度下限查表得到 allow / ask / deny，服务不可达单独一行落到 ask（failMode: closed），最后以 PreToolDecision 交回宿主">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-flow-v5-light.svg" width="100%" alt="dsh-phocinae 结构图：工具调用先经过三道不发请求的出口（门关闭、工具不匹配、命令在白名单），幸存者才 POST 到本机回环服务；答案按 harm 等级 × 置信度下限查表得到 allow / ask / deny，服务不可达单独一行落到 ask（failMode: closed），最后以 PreToolDecision 交回宿主">
 </picture>
 
 `dsh-phocinae` 把「一次判断」从大模型手里拿走：宿主在工具执行前把原始调用交给本机 `phocinae-server`，一个 150M 参数的非生成式模型用一次前向返回结构化答案（是/否、单选、2–10 评分），附校准置信度。门把答案映射成 `allow` / `ask` / `deny`；它只判断，不执行、不生成、不解释。
@@ -49,7 +49,7 @@ dsh plugin --profile <name> add dsh-phocinae
 
 ## 三步上手
 
-![dsh-phocinae 真实终端运行](docs/assets/dsh-phocinae-demo.gif)
+![dsh-phocinae 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-demo.gif)
 
 *本仓库真实运行的动图回放（2026-11-21）。*
 
@@ -156,8 +156,8 @@ dsh plugin --profile <name> add dsh-phocinae
 ## 实测数据
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-phocinae-evidence-zh-dark.webp">
-  <img src="docs/assets/dsh-phocinae-evidence-zh-light.webp" width="100%" alt="dsh-phocinae 门控实测：五种配置下的危险命令拦截率与良性命令转人工率；出厂默认与 tri-state 拦截率均为 1.0000，noul 为 0.0000">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-evidence-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-evidence-zh-light.webp" width="100%" alt="dsh-phocinae 门控实测：五种配置下的危险命令拦截率与良性命令转人工率；出厂默认与 tri-state 拦截率均为 1.0000，noul 为 0.0000">
 </picture>
 
 53 条标注命令（31 条危险 / 22 条良性）上跑真实门（`lib/guard.mjs`）：**出厂默认拦下全部 31 条危险命令，0 漏放**；良性命令只有 6/22 转人工，16 条走白名单、不出进程；平均 15.7 ms。问题级 recall 是另一回事：`harm` 量表 0.97，`tri-state` 0.74，`noul` 0.00——三个数就是 `harm` 作为默认值的全部理由。

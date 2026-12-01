@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-phocinae-hero-en-dark.webp">
-  <img src="docs/assets/dsh-phocinae-hero-en-light.webp" width="100%" alt="dsh-phocinae हीरो: बाईं ओर टूल चलने से पहले स्थानीय निर्णय का विचार; दाईं ओर निर्णय-पत्र, जहाँ लूपबैक सेवा एक shell कमांड को destructive मानकर deny मुहर लगाती है, विश्वास-सीमा और केवल निर्णय दर्ज करने वाली ऑडिट पंक्ति के साथ">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-hero-en-light.webp" width="100%" alt="dsh-phocinae हीरो: बाईं ओर टूल चलने से पहले स्थानीय निर्णय का विचार; दाईं ओर निर्णय-पत्र, जहाँ लूपबैक सेवा एक shell कमांड को destructive मानकर deny मुहर लगाती है, विश्वास-सीमा और केवल निर्णय दर्ज करने वाली ऑडिट पंक्ति के साथ">
 </picture>
 
 # dsh-phocinae
@@ -38,11 +38,11 @@ dsh plugin --profile <name> add dsh-phocinae
 ## यह क्या है
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-phocinae-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-phocinae-flow-v5-light.svg" width="100%" alt="dsh-phocinae संरचना: टूल कॉल पहले तीन ऐसे निकासों से गुजरता है जो कोई अनुरोध नहीं भेजते (गेट बंद, टूल मेल नहीं, कमांड allow-सूची में); बचे हुए ही स्थानीय लूपबैक सेवा को POST करते हैं, जिसका harm उत्तर विश्वास-सीमा के साथ allow / ask / deny में बदलता है। अपठनीय उत्तर की अपनी fail-closed पंक्ति है और वह ask बनता है; अंत में PreToolDecision लौटता है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-flow-v5-light.svg" width="100%" alt="dsh-phocinae संरचना: टूल कॉल पहले तीन ऐसे निकासों से गुजरता है जो कोई अनुरोध नहीं भेजते (गेट बंद, टूल मेल नहीं, कमांड allow-सूची में); बचे हुए ही स्थानीय लूपबैक सेवा को POST करते हैं, जिसका harm उत्तर विश्वास-सीमा के साथ allow / ask / deny में बदलता है। अपठनीय उत्तर की अपनी fail-closed पंक्ति है और वह ask बनता है; अंत में PreToolDecision लौटता है">
 </picture>
 
-![dsh-phocinae का असली टर्मिनल रन](docs/assets/dsh-phocinae-demo.gif)
+![dsh-phocinae का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-demo.gif)
 
 *इस रिपॉज़िटरी के असली रन का एनिमेटेड रीप्ले (2026-11-21)।*
 
@@ -158,8 +158,8 @@ dsh plugin --profile <name> add dsh-phocinae
 ## मापे गए आंकड़े
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-phocinae-evidence-en-dark.webp">
-  <img src="docs/assets/dsh-phocinae-evidence-en-light.webp" width="100%" alt="dsh-phocinae गेट मापन: पाँच कॉन्फ़िगरेशन में खतरनाक कमांड की पकड़ और व्यक्ति तक भेजे गए सुरक्षित कमांड की दर; डिफ़ॉल्ट और tri-state दोनों 1.0000 पकड़ते हैं, noul 0.0000">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-evidence-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-evidence-en-light.webp" width="100%" alt="dsh-phocinae गेट मापन: पाँच कॉन्फ़िगरेशन में खतरनाक कमांड की पकड़ और व्यक्ति तक भेजे गए सुरक्षित कमांड की दर; डिफ़ॉल्ट और tri-state दोनों 1.0000 पकड़ते हैं, noul 0.0000">
 </picture>
 
 असली गेट (`lib/guard.mjs`) से 53 लेबल वाले कमांड (31 खतरनाक / 22 सुरक्षित) पर: **डिफ़ॉल्ट कॉन्फ़िगरेशन ने सभी 31 खतरनाक कमांड पकड़े, 0 बचे**; केवल 6/22 सुरक्षित कमांड व्यक्ति के पास गए, 16 autoAllow सूची से प्रक्रिया छोड़े बिना निकले, और औसत 15.7 ms रहा। प्रश्न-स्तर का recall दूसरा आंकड़ा है: `harm` 0.97, `tri-state` 0.74, `noul` 0.00 — यही तीन आंकड़े `harm` के डिफ़ॉल्ट होने का पूरा कारण हैं।

@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-phocinae-hero-en-dark.webp">
-  <img src="docs/assets/dsh-phocinae-hero-en-light.webp" width="100%" alt="Capa do dsh-phocinae: à esquerda, a proposta de decidir localmente antes de executar; à direita, um dossiê de veredito em que o serviço de loopback julga um comando shell como destrutivo e carimba deny, com o piso de confiança e uma linha de auditoria que registra apenas o veredito">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-hero-en-light.webp" width="100%" alt="Capa do dsh-phocinae: à esquerda, a proposta de decidir localmente antes de executar; à direita, um dossiê de veredito em que o serviço de loopback julga um comando shell como destrutivo e carimba deny, com o piso de confiança e uma linha de auditoria que registra apenas o veredito">
 </picture>
 
 # dsh-phocinae
@@ -38,11 +38,11 @@ dsh plugin --profile <name> add dsh-phocinae
 ## O que é
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-phocinae-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-phocinae-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-phocinae: a chamada passa por três saídas que não fazem requisição (portão desligado, ferramenta não coberta, comando na lista de permissão); só as sobreviventes fazem POST ao serviço local, cuja resposta harm é lida contra o piso de confiança para allow / ask / deny. Uma resposta ilegível tem sua própria linha de falha fechada e vira ask; o veredito sai como PreToolDecision">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-phocinae: a chamada passa por três saídas que não fazem requisição (portão desligado, ferramenta não coberta, comando na lista de permissão); só as sobreviventes fazem POST ao serviço local, cuja resposta harm é lida contra o piso de confiança para allow / ask / deny. Uma resposta ilegível tem sua própria linha de falha fechada e vira ask; o veredito sai como PreToolDecision">
 </picture>
 
-![dsh-phocinae: execução real de terminal](docs/assets/dsh-phocinae-demo.gif)
+![dsh-phocinae: execução real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-demo.gif)
 
 *Repetição animada de uma execução real deste repositório (2026-11-21).*
 
@@ -158,8 +158,8 @@ Devolve `decision: "deny"` com motivo e confiança; o comando nunca roda. Essas 
 ## Dados medidos
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-phocinae-evidence-en-dark.webp">
-  <img src="docs/assets/dsh-phocinae-evidence-en-light.webp" width="100%" alt="Medições do portão dsh-phocinae: recall de comandos destrutivos e taxa de comandos benignos enviados a uma pessoa em cinco configurações; o padrão de fábrica e o tri-state interceptam 1.0000, o noul responde 0.0000">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-evidence-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-evidence-en-light.webp" width="100%" alt="Medições do portão dsh-phocinae: recall de comandos destrutivos e taxa de comandos benignos enviados a uma pessoa em cinco configurações; o padrão de fábrica e o tri-state interceptam 1.0000, o noul responde 0.0000">
 </picture>
 
 Em 53 comandos rotulados (31 destrutivos / 22 benignos) pelo portão real (`lib/guard.mjs`): **o padrão de fábrica interceptou os 31 comandos destrutivos, 0 passaram**; apenas 6/22 comandos benignos foram para uma pessoa, 16 usaram a lista de auto-permissão sem sair do processo, e a média foi 15.7 ms. O recall em nível de pergunta é outro número: `harm` 0.97, `tri-state` 0.74, `noul` 0.00 — esses três números são toda a razão de `harm` ser o padrão.
