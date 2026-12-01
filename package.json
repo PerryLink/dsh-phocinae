@@ -75,6 +75,7 @@
     "dsh": ">=0.2.1-0 <0.3.0 || >=0.2.3-0 <0.3.0-0"
   },
   "scripts": {
+    "check": "pnpm test",
     "coverage": "node --test --experimental-test-coverage \"test/*.test.mjs\"",
     "test": "node --test \"test/*.test.mjs\"",
     "test:integration": "node test/integration/gate-over-http.mjs && node test/integration/boot-headless.mjs",
