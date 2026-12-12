@@ -13,7 +13,7 @@ Uma camada de decisão não generativa para o DeepSeek Harness: `phocinae_ask` r
 
 Última verificação: DeepSeek Harness.
 
-Última verificação: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 
 [Instalação](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
@@ -64,12 +64,12 @@ Caminho de uma decisão: o host chama `phocinae_ask`, `phocinae_gate`, ou o port
    PHOC_MODEL_DIR=./model python -m phocinae.main
 
    # 2) o plugin (escolha um)
-   dsh plugin --profile web add dsh-phocinae@0.2.8                # canal npm, versão fixada
+   dsh plugin --profile web add dsh-phocinae@0.2.9                # canal npm, versão fixada
    dsh plugin --profile web add github:PerryLink/dsh-phocinae     # canal git, main mais recente
    dsh plugin --profile web add ./dsh-phocinae-<version>.tgz      # canal tarball: após npm pack
    ```
 
-   > Fixe `@0.2.8`: um `add dsh-phocinae` sem versão pode resolver para uma build antiga enquanto a janela `minimumReleaseAge` do pnpm segura uma release recente. Sem etapa de build: `index.mjs`, `tools.mjs` e `lib/` são os artefatos publicados.
+   > Fixe `@0.2.9`: um `add dsh-phocinae` sem versão pode resolver para uma build antiga enquanto a janela `minimumReleaseAge` do pnpm segura uma release recente. Sem etapa de build: `index.mjs`, `tools.mjs` e `lib/` são os artefatos publicados.
 
 2. **Configuração mínima** (o bundle patch já insere uma linha, então os padrões funcionam; para explicitar, assim):
 
@@ -262,7 +262,7 @@ Dá para ligar `escalate` a um modelo grande, mas faça as contas primeiro: o mo
 | Sintoma | Correção |
 |---|---|
 | `PHOCINAE_SERVICE_UNAVAILABLE` | Suba o serviço e confira `curl http://127.0.0.1:8155/health` |
-| Add sem versão instala versão antiga | Reinstale com `dsh-phocinae@0.2.8`; confirme a versão em `dsh --profile web --dump-config` |
+| Add sem versão instala versão antiga | Reinstale com `dsh-phocinae@0.2.9`; confirme a versão em `dsh --profile web --dump-config` |
 | O portão pergunta por tudo | Confirme que o serviço está no ar; com `failMode: closed` um serviço caído pergunta de propósito: é o desenho, não um defeito |
 | O portão é rígido ou frouxo demais | Ajuste `gate.mode`, `gate.tools`, `gate.minConfidence`, `gate.autoAllow`; se todo comando precisa passar por uma pessoa, ponha `gate.autoAllow` em `[]`, ao custo de revisar também os benignos |
 

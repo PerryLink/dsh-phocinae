@@ -13,7 +13,7 @@ Una capa de decisión no generativa para DeepSeek Harness: `phocinae_ask` respon
 
 Última verificación: DeepSeek Harness.
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 
 [Instalación](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
@@ -64,12 +64,12 @@ Ruta de una decisión: el host llama a `phocinae_ask`, a `phocinae_gate`, o la p
    PHOC_MODEL_DIR=./model python -m phocinae.main
 
    # 2) el plugin (elige uno)
-   dsh plugin --profile web add dsh-phocinae@0.2.8                # canal npm, versión fijada
+   dsh plugin --profile web add dsh-phocinae@0.2.9                # canal npm, versión fijada
    dsh plugin --profile web add github:PerryLink/dsh-phocinae     # canal git, main más reciente
    dsh plugin --profile web add ./dsh-phocinae-<version>.tgz      # canal tarball: tras npm pack
    ```
 
-   > Fija `@0.2.8`: un `add dsh-phocinae` sin versión puede resolver a una compilación anterior mientras la ventana `minimumReleaseAge` de pnpm retiene una release reciente. Sin paso de compilación: `index.mjs`, `tools.mjs` y `lib/` son los artefactos publicados.
+   > Fija `@0.2.9`: un `add dsh-phocinae` sin versión puede resolver a una compilación anterior mientras la ventana `minimumReleaseAge` de pnpm retiene una release reciente. Sin paso de compilación: `index.mjs`, `tools.mjs` y `lib/` son los artefactos publicados.
 
 2. **Configuración mínima** (el bundle patch ya inserta una fila, así que los valores por defecto sirven; si prefieres explicitarlo, así):
 
@@ -262,7 +262,7 @@ Puedes conectar `escalate` a un modelo grande, pero haz las cuentas primero: el 
 | Síntoma | Solución |
 |---|---|
 | `PHOCINAE_SERVICE_UNAVAILABLE` | Arranca el servicio y comprueba `curl http://127.0.0.1:8155/health` |
-| Un add sin versión instala una versión vieja | Reinstala con `dsh-phocinae@0.2.8`; confirma la versión en `dsh --profile web --dump-config` |
+| Un add sin versión instala una versión vieja | Reinstala con `dsh-phocinae@0.2.9`; confirma la versión en `dsh --profile web --dump-config` |
 | La puerta pregunta por todo | Confirma que el servicio está activo; con `failMode: closed` un servicio caído pregunta a propósito: es el diseño, no un fallo |
 | La puerta es demasiado estricta o laxa | Ajusta `gate.mode`, `gate.tools`, `gate.minConfidence`, `gate.autoAllow`; si cada comando debe verlo una persona, pon `gate.autoAllow` en `[]`, a cambio de revisar también los benignos |
 
