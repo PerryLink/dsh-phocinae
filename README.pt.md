@@ -184,7 +184,7 @@ Chaves mais usadas:
 | `gate.mode` | `harm` | `harm` / `tri-state` / `noul` / `off` |
 | `gate.tools` | `['*']` | Ferramentas a filtrar: nome exato, glob ou `*` |
 | `gate.failMode` | `closed` | `closed` manda para uma pessoa se o serviço cair; `open` libera |
-| `gate.autoAllow` | cerca de 95 verbos de leitura/build (o bundle patch embute 14 deles) | Prefixos de comando liberados sem consultar o modelo; entrada com operador de shell é recusada no carregamento |
+| `gate.autoAllow` | cerca de 89 verbos de leitura/build (o bundle patch embute 11 deles) | Prefixos de comando liberados sem consultar o modelo; entrada com operador de shell é recusada no carregamento |
 
 <details>
 <summary>Tabela completa de configuração (17 chaves)</summary>
@@ -206,7 +206,7 @@ Chaves mais usadas:
 | `gate.failMode` | `closed` | `closed` manda para uma pessoa se o serviço cair; `open` libera |
 | `gate.riskyDecision` | `deny` | Se um veredito `risky` com confiança vira `deny` ou `ask` |
 | `gate.minConfidence` | `0.45` | Confiança que um `allow` precisa; abaixo disso a chamada vai para uma pessoa (a confiança do modelo é comprimida, daí o limiar baixo) |
-| `gate.autoAllow` | cerca de 95 verbos de leitura/build (o bundle patch embute 14 deles) | Prefixos de comando liberados sem consultar o modelo; entrada com operador de shell é recusada no carregamento |
+| `gate.autoAllow` | cerca de 89 verbos de leitura/build (o bundle patch embute 11 deles) | Prefixos de comando liberados sem consultar o modelo; entrada com operador de shell é recusada no carregamento |
 | `gate.audit` | `true` | Uma linha de log do host por veredito (ferramenta, veredito, motivo, confiança) |
 
 </details>
