@@ -184,7 +184,7 @@ dsh plugin --profile <name> add dsh-phocinae
 | `gate.mode` | `harm` | `harm` / `tri-state` / `noul` / `off` |
 | `gate.tools` | `['*']` | जाँचने वाले टूल: सटीक नाम, glob या `*` |
 | `gate.failMode` | `closed` | सेवा उपलब्ध न हो तो `closed` व्यक्ति से पूछता है, `open` अनुमति देता है |
-| `gate.autoAllow` | लगभग 95 पढ़ने/बिल्ड वाले क्रियापद (bundle patch इनमें से 14 इनलाइन करता है) | बिना मॉडल पूछे पास होने वाले कमांड प्रीफ़िक्स; shell ऑपरेटर वाली प्रविष्टि लोड पर अस्वीकृत |
+| `gate.autoAllow` | लगभग 89 पढ़ने/बिल्ड वाले क्रियापद (bundle patch इनमें से 11 इनलाइन करता है) | बिना मॉडल पूछे पास होने वाले कमांड प्रीफ़िक्स; shell ऑपरेटर वाली प्रविष्टि लोड पर अस्वीकृत |
 
 <details>
 <summary>पूरी कॉन्फ़िगरेशन तालिका (17 keys)</summary>
@@ -206,7 +206,7 @@ dsh plugin --profile <name> add dsh-phocinae
 | `gate.failMode` | `closed` | सेवा उपलब्ध न हो तो `closed` व्यक्ति से पूछता है, `open` अनुमति देता है |
 | `gate.riskyDecision` | `deny` | भरोसेमंद `risky` निर्णय `deny` बने या `ask` |
 | `gate.minConfidence` | `0.45` | `allow` के लिए चाहिए confidence; इससे कम हो तो कॉल व्यक्ति के पास जाती है (मॉडल की confidence संकुचित है, इसलिए सीमा नीची) |
-| `gate.autoAllow` | लगभग 95 पढ़ने/बिल्ड वाले क्रियापद (bundle patch इनमें से 14 इनलाइन करता है) | बिना मॉडल पूछे पास होने वाले कमांड प्रीफ़िक्स; shell ऑपरेटर वाली प्रविष्टि लोड पर अस्वीकृत |
+| `gate.autoAllow` | लगभग 89 पढ़ने/बिल्ड वाले क्रियापद (bundle patch इनमें से 11 इनलाइन करता है) | बिना मॉडल पूछे पास होने वाले कमांड प्रीफ़िक्स; shell ऑपरेटर वाली प्रविष्टि लोड पर अस्वीकृत |
 | `gate.audit` | `true` | प्रति निर्णय होस्ट लॉग की एक पंक्ति (टूल, निर्णय, कारण, confidence) |
 
 </details>

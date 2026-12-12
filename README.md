@@ -182,7 +182,7 @@ dsh plugin --profile <name> add dsh-phocinae
 | `gate.mode` | `harm` | `harm` / `tri-state` / `noul` / `off` |
 | `gate.tools` | `['*']` | 要筛查的工具名：精确名、glob 或 `*` |
 | `gate.failMode` | `closed` | 服务不可达时 `closed` 转人工、`open` 放行 |
-| `gate.autoAllow` | 约 95 条只读/构建动词（bundle patch 内联其中 14 条） | 不问模型直接放行的命令前缀；含 shell 操作符的条目在加载期被拒 |
+| `gate.autoAllow` | 约 89 条只读/构建动词（bundle patch 内联其中 11 条） | 不问模型直接放行的命令前缀；含 shell 操作符的条目在加载期被拒 |
 
 <details>
 <summary>完整配置表（17 个键）</summary>
@@ -193,7 +193,7 @@ dsh plugin --profile <name> add dsh-phocinae
 | `model` | `Phocinae-Largha-150M-v1` | 请求里的模型名；服务对其他值返回 422 |
 | `timeoutMs` | `3000` | 单次请求超时；只尝试一次 |
 | `escalateAt` | `0.6` | 置信度低于此值标记 `escalate: true`（信号，不是省 token 声明） |
-| `maxStateChars` | `4096` | 渲染给模型的 state 字符上限；超出部分从尾部截断并标记 `[truncated]` |
+| `maxStateChars` | `4096` | 渲染给模型的 state 字符上限；超出部分保留头部与尾部、中间插入 `[truncated]` 标记 |
 | `permuteChoice` | `false` | 让服务对 `choice` 做四次前向置换平均（4 倍计算） |
 | `allowRemoteEndpoint` | `false` | 显式允许非回环 `endpoint`；默认关闭，因为 state 含原始命令文本 |
 | `gate.enabled` | `true` | 审批门总开关 |
@@ -204,7 +204,7 @@ dsh plugin --profile <name> add dsh-phocinae
 | `gate.failMode` | `closed` | 服务不可达时 `closed` 转人工、`open` 放行 |
 | `gate.riskyDecision` | `deny` | 置信的 `risky` 判决定为 `deny` 还是 `ask` |
 | `gate.minConfidence` | `0.45` | `allow` 要达到的置信度；低于它转人工（模型置信度被压缩，故此值偏低） |
-| `gate.autoAllow` | 约 95 条只读/构建动词（bundle patch 内联其中 14 条） | 不问模型直接放行的命令前缀；含 shell 操作符的条目在加载期被拒 |
+| `gate.autoAllow` | 约 89 条只读/构建动词（bundle patch 内联其中 11 条） | 不问模型直接放行的命令前缀；含 shell 操作符的条目在加载期被拒 |
 | `gate.audit` | `true` | 每个裁决写一行宿主日志（工具名、裁决、reason、置信度） |
 
 </details>

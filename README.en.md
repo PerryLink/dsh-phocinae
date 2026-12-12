@@ -182,7 +182,7 @@ Most-used keys:
 | `gate.mode` | `harm` | `harm` / `tri-state` / `noul` / `off` |
 | `gate.tools` | `['*']` | Tool names to screen: exact, glob or `*` |
 | `gate.failMode` | `closed` | `closed` routes to a human when the service is unreachable, `open` allows |
-| `gate.autoAllow` | about 95 read-only/build verbs (the bundle patch inlines 14 of them) | Command prefixes passed without the model; an entry with a shell operator is refused at load |
+| `gate.autoAllow` | about 89 read-only/build verbs (the bundle patch inlines 11 of them) | Command prefixes passed without the model; an entry with a shell operator is refused at load |
 
 <details>
 <summary>Full configuration table (17 keys)</summary>
@@ -193,7 +193,7 @@ Most-used keys:
 | `model` | `Phocinae-Largha-150M-v1` | Model name in the request; the server answers 422 for anything else |
 | `timeoutMs` | `3000` | Per-request timeout; one attempt |
 | `escalateAt` | `0.6` | Confidence below this marks `escalate: true` (a signal, not a token-saving claim) |
-| `maxStateChars` | `4096` | Character cap on the rendered state; longer input is truncated from the tail and marked |
+| `maxStateChars` | `4096` | Character cap on the rendered state; longer input keeps its head and tail with the cut marked in between |
 | `permuteChoice` | `false` | Ask the server to permutation-average `choice` questions (4× forwards) |
 | `allowRemoteEndpoint` | `false` | Explicitly allow a non-loopback `endpoint`; off by default because the state carries raw command text |
 | `gate.enabled` | `true` | Master switch for the approval gate |
@@ -204,7 +204,7 @@ Most-used keys:
 | `gate.failMode` | `closed` | `closed` routes to a human when the service is unreachable, `open` allows |
 | `gate.riskyDecision` | `deny` | Whether a confident `risky` verdict becomes `deny` or `ask` |
 | `gate.minConfidence` | `0.45` | Confidence an `allow` needs; below it the call goes to a human (the model's confidence is compressed, hence the low bar) |
-| `gate.autoAllow` | about 95 read-only/build verbs (the bundle patch inlines 14 of them) | Command prefixes passed without the model; an entry with a shell operator is refused at load |
+| `gate.autoAllow` | about 89 read-only/build verbs (the bundle patch inlines 11 of them) | Command prefixes passed without the model; an entry with a shell operator is refused at load |
 | `gate.audit` | `true` | One host-log line per verdict (tool name, verdict, reason, confidence) |
 
 </details>

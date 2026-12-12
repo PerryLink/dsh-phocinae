@@ -44,9 +44,6 @@
           # command through the model (expect a review for nearly all of them).
           autoAllow:
             - 'git status'
-            - 'git log'
-            - 'git diff'
-            - 'git branch'
             - 'git fetch'
             - 'Get-ChildItem'
             - 'Get-Content'
