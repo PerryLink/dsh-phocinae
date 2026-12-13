@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Docs: all five READMEs pinned `dsh-phocinae@0.2.9`, a version that is not on npm (the registry `latest` is 0.2.7 and 0.2.8–0.2.12 are unpublished), so following the npm quickstart failed. The install example, the pin note and the troubleshooting row now pin the installable `@0.2.7` and state that the local 0.2.12 is waiting on npm. No code/API change.
+
 ## [0.2.12] - 2026-12-13
 
 ### Changed

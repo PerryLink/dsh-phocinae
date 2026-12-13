@@ -64,12 +64,12 @@ dsh plugin --profile <name> add dsh-phocinae
    PHOC_MODEL_DIR=./model python -m phocinae.main
 
    # 2) प्लगइन (एक चुनें)
-   dsh plugin --profile web add dsh-phocinae@0.2.9                # npm चैनल, संस्करण पिन
+   dsh plugin --profile web add dsh-phocinae@0.2.7                # npm चैनल, संस्करण पिन
    dsh plugin --profile web add github:PerryLink/dsh-phocinae     # git चैनल, नवीनतम main
    dsh plugin --profile web add ./dsh-phocinae-<version>.tgz      # tarball चैनल: npm pack के बाद
    ```
 
-   > `@0.2.9` पिन करें: बिना संस्करण वाला `add dsh-phocinae` pnpm की `minimumReleaseAge` विंडो में पुरानी बिल्ड पर जा सकता है। कोई बिल्ड चरण नहीं — `index.mjs`, `tools.mjs` और `lib/` ही प्रकाशित आर्टिफ़ैक्ट हैं।
+   > `@0.2.7` पिन करें: बिना संस्करण वाला `add dsh-phocinae` pnpm की `minimumReleaseAge` विंडो में पुरानी बिल्ड पर जा सकता है। कोई बिल्ड चरण नहीं — `index.mjs`, `tools.mjs` और `lib/` ही प्रकाशित आर्टिफ़ैक्ट हैं। npm registry का वर्तमान latest 0.2.7 है; स्थानीय 0.2.12 अभी प्रकाशित नहीं हुआ (npm की प्रतीक्षा), इसलिए npm चैनल 0.2.7 इंस्टॉल करता है।
 
 2. **न्यूनतम कॉन्फ़िगरेशन** (bundle patch पहले से एक पंक्ति जोड़ता है, इसलिए डिफ़ॉल्ट काम करते हैं; स्पष्ट लिखना हो तो ऐसे):
 
@@ -262,7 +262,7 @@ dsh plugin --profile <name> add dsh-phocinae
 | लक्षण | समाधान |
 |---|---|
 | `PHOCINAE_SERVICE_UNAVAILABLE` | सेवा शुरू करें और `curl http://127.0.0.1:8155/health` जाँचें |
-| बिना संस्करण add पुराना संस्करण लाता है | `dsh-phocinae@0.2.9` से फिर इंस्टॉल करें; `dsh --profile web --dump-config` से संस्करण देखें |
+| बिना संस्करण add पुराना संस्करण लाता है | `dsh-phocinae@0.2.7` से फिर इंस्टॉल करें; `dsh --profile web --dump-config` से संस्करण देखें |
 | गेट हर चीज़ पूछता है | जाँचें कि सेवा चल रही है; `failMode: closed` में सेवा बंद होना जानबूझकर पूछता है — यह डिज़ाइन है, ख़राबी नहीं |
 | गेट बहुत सख़्त या बहुत ढीला है | `gate.mode`, `gate.tools`, `gate.minConfidence`, `gate.autoAllow` समायोजित करें; अगर हर कमांड किसी व्यक्ति को दिखना चाहिए तो `gate.autoAllow` को `[]` करें, पर तब सुरक्षित कमांड भी समीक्षा में जाएँगे |
 

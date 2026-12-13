@@ -64,12 +64,12 @@ Caminho de uma decisão: o host chama `phocinae_ask`, `phocinae_gate`, ou o port
    PHOC_MODEL_DIR=./model python -m phocinae.main
 
    # 2) o plugin (escolha um)
-   dsh plugin --profile web add dsh-phocinae@0.2.9                # canal npm, versão fixada
+   dsh plugin --profile web add dsh-phocinae@0.2.7                # canal npm, versão fixada
    dsh plugin --profile web add github:PerryLink/dsh-phocinae     # canal git, main mais recente
    dsh plugin --profile web add ./dsh-phocinae-<version>.tgz      # canal tarball: após npm pack
    ```
 
-   > Fixe `@0.2.9`: um `add dsh-phocinae` sem versão pode resolver para uma build antiga enquanto a janela `minimumReleaseAge` do pnpm segura uma release recente. Sem etapa de build: `index.mjs`, `tools.mjs` e `lib/` são os artefatos publicados.
+   > Fixe `@0.2.7`: um `add dsh-phocinae` sem versão pode resolver para uma build antiga enquanto a janela `minimumReleaseAge` do pnpm segura uma release recente. Sem etapa de build: `index.mjs`, `tools.mjs` e `lib/` são os artefatos publicados. O latest atual do registro npm é 0.2.7; a 0.2.12 local ainda não foi publicada (aguardando o npm), então o canal npm instala a 0.2.7.
 
 2. **Configuração mínima** (o bundle patch já insere uma linha, então os padrões funcionam; para explicitar, assim):
 
@@ -262,7 +262,7 @@ Dá para ligar `escalate` a um modelo grande, mas faça as contas primeiro: o mo
 | Sintoma | Correção |
 |---|---|
 | `PHOCINAE_SERVICE_UNAVAILABLE` | Suba o serviço e confira `curl http://127.0.0.1:8155/health` |
-| Add sem versão instala versão antiga | Reinstale com `dsh-phocinae@0.2.9`; confirme a versão em `dsh --profile web --dump-config` |
+| Add sem versão instala versão antiga | Reinstale com `dsh-phocinae@0.2.7`; confirme a versão em `dsh --profile web --dump-config` |
 | O portão pergunta por tudo | Confirme que o serviço está no ar; com `failMode: closed` um serviço caído pergunta de propósito: é o desenho, não um defeito |
 | O portão é rígido ou frouxo demais | Ajuste `gate.mode`, `gate.tools`, `gate.minConfidence`, `gate.autoAllow`; se todo comando precisa passar por uma pessoa, ponha `gate.autoAllow` em `[]`, ao custo de revisar também os benignos |
 

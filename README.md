@@ -62,12 +62,12 @@ dsh plugin --profile <name> add dsh-phocinae
    PHOC_MODEL_DIR=./model python -m phocinae.main
 
    # 2) 插件（三选一）
-   dsh plugin --profile web add dsh-phocinae@0.2.9                # npm 通道，固定版本
+   dsh plugin --profile web add dsh-phocinae@0.2.7                # npm 通道，固定版本
    dsh plugin --profile web add github:PerryLink/dsh-phocinae     # git 通道，最新 main
    dsh plugin --profile web add ./dsh-phocinae-<version>.tgz      # tarball 通道：npm pack 后
    ```
 
-   > 请固定 `@0.2.9`：直接 `add dsh-phocinae` 可能在 pnpm 的 `minimumReleaseAge` 窗口内解析到更旧的构建。无构建步骤——`index.mjs`、`tools.mjs` 与 `lib/` 即发布产物。
+   > 请固定 `@0.2.7`：直接 `add dsh-phocinae` 可能在 pnpm 的 `minimumReleaseAge` 窗口内解析到更旧的构建。无构建步骤——`index.mjs`、`tools.mjs` 与 `lib/` 即发布产物。npm registry 目前的 latest 是 0.2.7；本地 0.2.12 尚未发布（等 npm），所以 npm 通道装到的是 0.2.7。
 
 2. **最小配置**（bundle patch 已自动插入一行，默认即可用；要显式写就这样）：
 
@@ -260,7 +260,7 @@ dsh plugin --profile <name> add dsh-phocinae
 | 症状 | 处理 |
 |---|---|
 | `PHOCINAE_SERVICE_UNAVAILABLE` | 启动服务并检查 `curl http://127.0.0.1:8155/health` |
-| 直接 add 装到旧版本 | 用 `dsh-phocinae@0.2.9` 重新安装；`dsh --profile web --dump-config` 确认实际版本 |
+| 直接 add 装到旧版本 | 用 `dsh-phocinae@0.2.7` 重新安装；`dsh --profile web --dump-config` 确认实际版本 |
 | 审批门什么都问 | 先确认服务在跑；`failMode: closed` 下服务不可达本来就会转人工，这是设计而不是故障 |
 | 审批门太严或太松 | 调 `gate.mode`、`gate.tools`、`gate.minConfidence`、`gate.autoAllow`；需要「每条都有人看」时把 `gate.autoAllow` 设为 `[]`，代价是良性命令全部转人工 |
 
