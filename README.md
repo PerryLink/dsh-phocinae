@@ -53,6 +53,12 @@ dsh plugin --profile <name> add dsh-phocinae
 
 *示意动图（Illustrative mockup，2026-11-21 由真实命令输出渲染；不是真实截图）。*
 
+**真实 DSH Web UI 截图**（2026-12-13 在隔离的 `DSH_HOME` 中用 `dsh plugin --profile web add` 安装本包后由 `dsh web` 捕获：Plugins → Installed 插件详情页，显示名称、版本与组件状态 `1 total · 1 running`）：
+
+![dsh-phocinae 的真实 DSH Web UI 截图：Plugins → Installed 插件详情页，显示名称 Phocinae、版本 v0.2.13 与组件状态 1 total · 1 running](https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-plugins-card-2026-12-13.png)
+
+*本图是真实 DSH Web UI 截图，不是渲染图；上方旧图仍标注为 Illustrative mockup 示意渲染。*
+
 1. **起服务并装上插件**。服务是前置：插件本身不做推理。
 
    ```sh
@@ -67,7 +73,7 @@ dsh plugin --profile <name> add dsh-phocinae
    dsh plugin --profile web add ./dsh-phocinae-<version>.tgz      # tarball 通道：npm pack 后
    ```
 
-   > 请固定 `@0.2.7`：直接 `add dsh-phocinae` 可能在 pnpm 的 `minimumReleaseAge` 窗口内解析到更旧的构建。无构建步骤——`index.mjs`、`tools.mjs` 与 `lib/` 即发布产物。npm registry 目前的 latest 是 0.2.7；本地 0.2.12 尚未发布（等 npm），所以 npm 通道装到的是 0.2.7。
+   > 请固定 `@0.2.7`：直接 `add dsh-phocinae` 可能在 pnpm 的 `minimumReleaseAge` 窗口内解析到更旧的构建。无构建步骤——`index.mjs`、`tools.mjs` 与 `lib/` 即发布产物。npm registry 目前的 latest 是 0.2.7；本地 0.2.13 尚未发布（等 npm），所以 npm 通道装到的是 0.2.7。
 
 2. **最小配置**（bundle patch 已自动插入一行，默认即可用；要显式写就这样）：
 

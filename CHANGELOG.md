@@ -6,6 +6,12 @@
 
 - Docs: all five READMEs pinned `dsh-phocinae@0.2.9`, a version that is not on npm (the registry `latest` is 0.2.7 and 0.2.8–0.2.12 are unpublished), so following the npm quickstart failed. The install example, the pin note and the troubleshooting row now pin the installable `@0.2.7` and state that the local 0.2.12 is waiting on npm. No code/API change.
 
+## [0.2.13] - 2026-12-13
+
+### Changed
+
+- Images: add a **real DSH Web UI screenshot** of the installed plugin — the Plugins → Installed detail page captured from an isolated `DSH_HOME` (`dsh plugin --profile web add`, then `dsh web`), showing the name, version and the `1 total · 1 running` component status; the plugin row mounts and reports Running without the local model service (the model-backed tools were not exercised, and no tool output is faked). All five READMEs link `docs/assets/dsh-phocinae-plugins-card-2026-12-13.png`; the existing demo image keeps its illustrative-mockup label. `capture.json` and `screenshots.json` are added and record the real capture (command, selectors, assertions, SHA-256, blocked surfaces). No code/API change.
+
 ## [0.2.12] - 2026-12-13
 
 ### Changed

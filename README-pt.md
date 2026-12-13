@@ -46,6 +46,12 @@ dsh plugin --profile <name> add dsh-phocinae
 
 *Repetição animada de uma mockup ilustrativo (saída real renderizada) deste repositório (2026-11-21).*
 
+**Captura real da interface web do DSH** (capturada em 2026-12-13 com `dsh web` após instalar este pacote em um `DSH_HOME` isolado via `dsh plugin --profile web add`: a página de detalhes do plugin em Plugins → Installed, com o nome, a versão e o estado dos componentes `1 total · 1 running`):
+
+![dsh-phocinae captura real da interface web do DSH: página de detalhes do plugin em Plugins -> Installed, com o nome Phocinae, a versão v0.2.13 e o estado dos componentes 1 total · 1 running](https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-plugins-card-2026-12-13.png)
+
+*Esta imagem é uma captura real da interface web do DSH, não um render; a imagem anterior continua sendo um mockup ilustrativo.*
+
 `dsh-phocinae` tira um julgamento das mãos do modelo grande: antes de uma ferramenta rodar, o host entrega a chamada bruta a um `phocinae-server` local, onde um modelo não generativo de 150M parâmetros devolve uma resposta estruturada (sim/não, escolha única, nota 2–10) em uma passada, com confiança calibrada. O portão mapeia essa resposta para `allow` / `ask` / `deny`; ele julga, não executa, não gera e não explica.
 
 - **Serve para**: verificações frequentes, limitáveis por limiar e repetíveis — pré-triagem de aprovação, roteamento, classificação em lote, pontuação de risco.
@@ -69,7 +75,7 @@ Caminho de uma decisão: o host chama `phocinae_ask`, `phocinae_gate`, ou o port
    dsh plugin --profile web add ./dsh-phocinae-<version>.tgz      # canal tarball: após npm pack
    ```
 
-   > Fixe `@0.2.7`: um `add dsh-phocinae` sem versão pode resolver para uma build antiga enquanto a janela `minimumReleaseAge` do pnpm segura uma release recente. Sem etapa de build: `index.mjs`, `tools.mjs` e `lib/` são os artefatos publicados. O latest atual do registro npm é 0.2.7; a 0.2.12 local ainda não foi publicada (aguardando o npm), então o canal npm instala a 0.2.7.
+   > Fixe `@0.2.7`: um `add dsh-phocinae` sem versão pode resolver para uma build antiga enquanto a janela `minimumReleaseAge` do pnpm segura uma release recente. Sem etapa de build: `index.mjs`, `tools.mjs` e `lib/` são os artefatos publicados. O latest atual do registro npm é 0.2.7; a 0.2.13 local ainda não foi publicada (aguardando o npm), então o canal npm instala a 0.2.7.
 
 2. **Configuração mínima** (o bundle patch já insere uma linha, então os padrões funcionam; para explicitar, assim):
 

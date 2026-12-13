@@ -53,6 +53,12 @@ Path of one decision: the host calls `phocinae_ask`, `phocinae_gate`, or the aut
 
 *Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot). (2026-11-21).*
 
+**Real DSH Web UI screenshot** (captured on 2026-12-13 with `dsh web` after installing this package into an isolated `DSH_HOME` via `dsh plugin --profile web add`: the Plugins → Installed plugin detail page, showing the name, version and component status `1 total · 1 running`):
+
+![dsh-phocinae real DSH Web UI screenshot: Plugins -> Installed plugin detail page showing the name Phocinae, version v0.2.13 and component status 1 total · 1 running](https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-plugins-card-2026-12-13.png)
+
+*This image is a real DSH Web UI screenshot, not a render; the older image above remains an illustrative mockup.*
+
 1. **Start the service and install the plugin.** The service comes first: the plugin does no inference itself.
 
    ```sh
@@ -67,7 +73,7 @@ Path of one decision: the host calls `phocinae_ask`, `phocinae_gate`, or the aut
    dsh plugin --profile web add ./dsh-phocinae-<version>.tgz      # tarball channel: after npm pack
    ```
 
-   > Pin `@0.2.7`: a bare `add dsh-phocinae` can resolve to an older build while pnpm's `minimumReleaseAge` window holds a fresh release back. No build step — `index.mjs`, `tools.mjs` and `lib/` are the shipped artifacts. The npm registry's current latest is 0.2.7; the local 0.2.12 has not been published yet (waiting on npm), so the npm channel installs 0.2.7.
+   > Pin `@0.2.7`: a bare `add dsh-phocinae` can resolve to an older build while pnpm's `minimumReleaseAge` window holds a fresh release back. No build step — `index.mjs`, `tools.mjs` and `lib/` are the shipped artifacts. The npm registry's current latest is 0.2.7; the local 0.2.13 has not been published yet (waiting on npm), so the npm channel installs 0.2.7.
 
 2. **Minimal config** (the bundle patch already inserts a row, so the defaults work; spell it out like this if you prefer):
 
