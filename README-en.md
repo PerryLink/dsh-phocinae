@@ -49,9 +49,9 @@ Path of one decision: the host calls `phocinae_ask`, `phocinae_gate`, or the aut
 
 ## Three-step setup
 
-![dsh-phocinae: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-demo.gif)
+![dsh-phocinae: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-demo.gif)
 
-*Animated replay of a real run in this repository (2026-11-21).*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot). (2026-11-21).*
 
 1. **Start the service and install the plugin.** The service comes first: the plugin does no inference itself.
 

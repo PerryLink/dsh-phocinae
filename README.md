@@ -49,9 +49,9 @@ dsh plugin --profile <name> add dsh-phocinae
 
 ## 三步上手
 
-![dsh-phocinae 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-demo.gif)
+![dsh-phocinae 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-demo.gif)
 
-*本仓库真实运行的动图回放（2026-11-21）。*
+*示意动图（Illustrative mockup，2026-11-21 由真实命令输出渲染；不是真实截图）。*
 
 1. **起服务并装上插件**。服务是前置：插件本身不做推理。
 

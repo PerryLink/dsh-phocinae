@@ -42,9 +42,9 @@ dsh plugin --profile <name> add dsh-phocinae
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-flow-v5-light.svg" width="100%" alt="dsh-phocinae संरचना: टूल कॉल पहले तीन ऐसे निकासों से गुजरता है जो कोई अनुरोध नहीं भेजते (गेट बंद, टूल मेल नहीं, कमांड allow-सूची में); बचे हुए ही स्थानीय लूपबैक सेवा को POST करते हैं, जिसका harm उत्तर विश्वास-सीमा के साथ allow / ask / deny में बदलता है। अपठनीय उत्तर की अपनी fail-closed पंक्ति है और वह ask बनता है; अंत में PreToolDecision लौटता है">
 </picture>
 
-![dsh-phocinae का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-demo.gif)
+![dsh-phocinae का इलस्ट्रेटिव टर्मिनल-आउटपुट रेंडर](https://raw.githubusercontent.com/PerryLink/dsh-phocinae/main/docs/assets/dsh-phocinae-demo.gif)
 
-*इस रिपॉज़िटरी के असली रन का एनिमेटेड रीप्ले (2026-11-21)।*
+*इस रिपॉज़िटरी के इलस्ट्रेटिव मॉकअप का एनिमेटेड रीप्ले (2026-11-21)।*
 
 `dsh-phocinae` एक फ़ैसला बड़े मॉडल से ले लेता है: टूल चलने से पहले होस्ट कच्ची कॉल स्थानीय `phocinae-server` को देता है, जहाँ 150M पैरामीटर वाला गैर-जनरेटिव मॉडल एक ही फ़ॉरवर्ड पास में संरचित उत्तर (हाँ/नहीं, एकल चयन, 2–10 स्कोर) कैलिब्रेटेड confidence के साथ लौटाता है। गेट उस उत्तर को `allow` / `ask` / `deny` में बदलता है; वह केवल निर्णय देता है — चलाता नहीं, लिखता नहीं, समझाता नहीं।
 
