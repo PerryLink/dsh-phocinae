@@ -31,10 +31,10 @@ import { fileURLToPath } from 'node:url'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const SOURCE = 'README.md'
-const TRANSLATIONS = ['README.en.md']
+const TRANSLATIONS = ['README-en.md']
 
-const SWITCHER = '[简体中文](README.md) · [English](README.en.md) · '
-  + '[Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)'
+const SWITCHER = '[简体中文](README.md) · [English](README-en.md) · '
+  + '[Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)'
 
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8')
 
