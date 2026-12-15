@@ -43,6 +43,7 @@ Needs: Python 3, Pillow, and msyh.ttc / msyhbd.ttc / consola.ttf /
 """
 from __future__ import annotations
 
+import json
 import math
 import os
 import sys
@@ -51,6 +52,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs", "assets")
+with open(os.path.join(ROOT, "package.json"), encoding="utf-8") as _fh:
+    PACKAGE_VERSION = json.load(_fh)["version"]
 
 FONT_CJK = r"C:\Windows\Fonts\msyh.ttc"
 FONT_CJK_BOLD = r"C:\Windows\Fonts\msyhbd.ttc"
@@ -163,7 +166,7 @@ COPY = {
         value_kind="cjk_bold", value_size=32,
         subtitle="非生成式：只回结构化答案，不写作、不总结、不解释",
         sub_kind="cjk", sub_size=25,
-        footer="dsh plugin --profile web add dsh-phocinae@0.2.9",
+        footer=f"dsh plugin --profile web add dsh-phocinae@{PACKAGE_VERSION}",
     ),
     "en": dict(
         kicker="DSH PLUGIN · LOCAL DECISION LAYER",
@@ -173,10 +176,10 @@ COPY = {
         value_kind="en_bold", value_size=30,
         subtitle="No cloud API, no generation tokens; answers only",
         sub_kind="en", sub_size=25,
-        footer="dsh plugin --profile web add dsh-phocinae@0.2.9",
+        footer=f"dsh plugin --profile web add dsh-phocinae@{PACKAGE_VERSION}",
     ),
 }
-META = "v0.2.9 · DSH ≥0.2.1 <0.3.0 · Node ^22.19 · Apache-2.0"
+META = f"v{PACKAGE_VERSION} · DSH ≥0.2.1 <0.4.0 · Node ^22.19 · Apache-2.0"
 
 TEXT_MAX = 664
 
