@@ -16,7 +16,7 @@
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
 [![npm](https://img.shields.io/npm/v/dsh-phocinae?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-phocinae)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#兼容性)
 
@@ -188,7 +188,7 @@ dsh plugin --profile <name> add dsh-phocinae
 | `gate.mode` | `harm` | `harm` / `tri-state` / `noul` / `off` |
 | `gate.tools` | `['*']` | 要筛查的工具名：精确名、glob 或 `*` |
 | `gate.failMode` | `closed` | 服务不可达时 `closed` 转人工、`open` 放行 |
-| `gate.autoAllow` | 约 89 条只读/构建动词（bundle patch 内联其中 11 条） | 不问模型直接放行的命令前缀；含 shell 操作符的条目在加载期被拒 |
+| `gate.autoAllow` | 7 条无害内省命令（`pwd`、`whoami`、`uname`、`echo`、`true`、`Get-Date`、`Get-Location`）；bundle patch 使用该代码默认值 | 不问模型直接放行的命令前缀；读文件/git/构建测试执行器需显式 opt-in；含 shell 操作符的条目在加载期被拒 |
 
 <details>
 <summary>完整配置表（17 个键）</summary>
@@ -210,10 +210,12 @@ dsh plugin --profile <name> add dsh-phocinae
 | `gate.failMode` | `closed` | 服务不可达时 `closed` 转人工、`open` 放行 |
 | `gate.riskyDecision` | `deny` | 置信的 `risky` 判决定为 `deny` 还是 `ask` |
 | `gate.minConfidence` | `0.45` | `allow` 要达到的置信度；低于它转人工（模型置信度被压缩，故此值偏低） |
-| `gate.autoAllow` | 约 89 条只读/构建动词（bundle patch 内联其中 11 条） | 不问模型直接放行的命令前缀；含 shell 操作符的条目在加载期被拒 |
+| `gate.autoAllow` | 7 条无害内省命令（`pwd`、`whoami`、`uname`、`echo`、`true`、`Get-Date`、`Get-Location`）；bundle patch 使用该代码默认值 | 不问模型直接放行的命令前缀；读文件/git/构建测试执行器需显式 opt-in；含 shell 操作符的条目在加载期被拒 |
 | `gate.audit` | `true` | 每个裁决写一行宿主日志（工具名、裁决、reason、置信度） |
 
 </details>
+
+**`gate.autoAllow` 默认改为显式 opt-in。** 旧版宽泛的只读/构建列表可能在没人看之前读取任意文件内容、暴露环境变量/远端凭据，或执行仓库控制的构建/测试代码，所以现在默认只保留 7 条无害内省命令：`pwd`、`whoami`、`uname`、`echo`、`true`、`Get-Date`、`Get-Location`（bundle patch 也不再覆盖该列表）。只有接受参数可能读文件或执行代码后，才显式添加信任前缀（如 `git status`、`ls`、`npm test`）；条目依旧不能含 shell 操作符。文中 16/22 的白名单数字来自旧的宽泛列表。
 
 只使用工具、不启用审批门：
 
@@ -288,7 +290,7 @@ dsh plugin --profile <name> add dsh-phocinae
 ## 已知限制
 
 - **不生成。** 不能写作、总结、翻译、回答知识问题或做长文档推理；硬问只会得到自信而空洞的答案。
-- **置信度被压缩。** 在 53 条标注集上，`tri-state` 的 `allow` 置信度落在 0.27–0.54；typed 集 2000 个决策的中位数 0.629。因此白名单不是优化而是必需——去掉它，22 条良性命令全部转人工。
+- **置信度被压缩。** 在 53 条标注集上，`tri-state` 的 `allow` 置信度落在 0.27–0.54；typed 集 2000 个决策的中位数 0.629。旧版宽泛白名单曾用来补偿这种压缩；为安全起见，当前默认白名单故意收窄，常规命令会经本地模型（21 ms）或低置信度转人工；偏好旧取舍可显式配置 `gate.autoAllow`。
 - **`noul` 的 recall 是 0.00。** 它保留只为让既有部署在自己的流量上对照新旧行为，不是默认值，也不建议新部署使用。
 - **τ=0.6 的「省 82%」不适用。** 82% 属于 τ≈0.50 的口径，而该口径下准确率已掉到 0.7065；本负载上 τ=0.60 只省 9.2%、准确率低于纯本地。
 - **要另起一个 Python 进程。** 插件不做推理：`phocinae-server` 与约 330 MB 的 checkpoint 必须在本机跑着，`/health` 可达。
@@ -297,7 +299,7 @@ dsh plugin --profile <name> add dsh-phocinae
 
 ## 与其他 DSH 插件的互操作性
 
-已对照本 README 面向的 DSH 走廊（`>=0.2.1-0 <0.3.0`）与仓内 `test/integration/boot-headless.mjs` 的真机组合验证。
+已对照本 README 面向的 DSH 走廊（`>=0.2.1-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0`）与仓内 `test/integration/boot-headless.mjs` 的真机组合验证。
 
 本插件**不干扰**其他插件：
 
@@ -314,9 +316,9 @@ dsh plugin --profile <name> add dsh-phocinae
 
 | 维度 | 状态 |
 |---|---|
-| Harness | DSH `>=0.2.1-0 <0.3.0`：bundle 行挂载 `phocinae_ask`、`phocinae_gate`、`tools/pre-execute` 门与 `phocinae` skill |
+| Harness | DSH `>=0.2.1-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0`：bundle 行挂载 `phocinae_ask`、`phocinae_gate`、`tools/pre-execute` 门与 `phocinae` skill |
 | Node | `^22.19.0 \|\| >=24.0.0` |
-| 平台 | 任何 DSH 可运行处；`gate.tools` 默认覆盖 `pwsh` 与 `bash`，白名单含 PowerShell 与 POSIX 只读动词 |
+| 平台 | 任何 DSH 可运行处；`gate.tools` 默认覆盖 `pwsh` 与 `bash`，默认白名单只含 PowerShell 与 POSIX 的无害内省动词（`pwd`、`echo`、`true`、`whoami`、`uname`、`Get-Date`、`Get-Location`） |
 | 决策服务 | `phocinae-server` 在 `127.0.0.1:8155` 可达，`/health` 返回 `{"status":"ok","model_loaded":true}` |
 
 ## 生态与质量

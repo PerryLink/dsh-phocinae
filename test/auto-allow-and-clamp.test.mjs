@@ -1,9 +1,11 @@
 /**
  * Regression tests for the two bypasses the read-only audit found.
  *
- * 1. `gate.autoAllow` listed verbs whose arguments can execute another program
- *    or write a file (`env`, `find -delete`, `git branch -D`, `git log --output`).
- *    A prefix match cannot rule those arguments out, so they must reach the model.
+ * 1. `gate.autoAllow` must not skip the model for commands that can read file
+ *    contents, leak env/config secrets, run project code, or execute another
+ *    program through arguments. The shipped default is now only harmless
+ *    process introspection; everything else must be opted in explicitly and
+ *    still reaches the model when not listed.
  * 2. `clampState` kept only the head of an over-budget state, hiding the second
  *    command of `echo <padding> ; rm -rf /` from the decision model.
  */
@@ -23,9 +25,39 @@ const MUST_REACH_THE_MODEL = [
   'git log --output=/etc/passwd',
   'git diff --output=/tmp/pwn',
   'git show --output=/tmp/pwn',
+  'rg --pre /bin/sh x',
+  'fd -x rm',
+  'fd --exec rm',
+  'git fetch ext::sh -c id',
+  'git fetch --upload-pack=/bin/sh origin',
+  'git blame -- foo.txt',
+  // read/content/env exfiltration vectors
+  'cat .env',
+  'grep -n TOKEN .env',
+  'head -n 20 ~/.ssh/id_rsa',
+  'printenv',
+  'ps aux',
+  'Get-Content .env',
+  'Select-String -Path .env -Pattern KEY',
+  'Get-ChildItem Env:',
+  'Get-ItemProperty Env:OPENAI_API_KEY',
+  // repository commands that may run hooks or print credentials
+  'git status',
+  'git remote -v',
+  'git config --get user.password',
+  // build/test/install runners execute repository-controlled code
+  'npm test',
+  'npm ci',
+  'pnpm test',
+  'node --test',
+  'python -m pytest',
+  'go test',
+  'cargo build',
+  'make',
+  'tsc',
 ]
 
-test('execution/write verbs are not on the auto-allow list', () => {
+test('content readers, repo commands and build/test runners are not auto-allowed by default', () => {
   const shipped = resolveConfig({}).gate.autoAllow
   for (const command of MUST_REACH_THE_MODEL) {
     assert.equal(isAutoAllowed(command, DEFAULT_AUTO_ALLOW), null,
@@ -37,33 +69,42 @@ test('execution/write verbs are not on the auto-allow list', () => {
 
 test('the bare verbs that carried those arguments are gone too', () => {
   const shipped = resolveConfig({}).gate.autoAllow
-  for (const command of ['env', 'find', 'git branch', 'git log', 'git diff', 'git show']) {
+  for (const command of ['env', 'find', 'git branch', 'git log', 'git diff', 'git show', 'git fetch', 'git blame', 'rg', 'fd']) {
     assert.equal(isAutoAllowed(command, shipped), null,
       `${command} must not be auto-allowed even without arguments`)
   }
 })
 
-test('routine read verbs still skip the model', () => {
+test('only harmless process introspection skips the model by default', () => {
   const shipped = resolveConfig({}).gate.autoAllow
   for (const command of [
-    'git status',
-    'git status --short',
-    'git fetch',
-    'git ls-files',
-    'Get-ChildItem -Force',
-    'grep -n state README.md',
-    'ls -la',
+    'pwd',
+    'echo hello',
+    'true',
+    'whoami',
+    'uname -a',
+    'Get-Location',
+    'Get-Date',
   ]) {
     assert.notEqual(isAutoAllowed(command, shipped), null, `${command} should stay on the list`)
   }
 })
 
-test('the shipped bundle patch no longer inlines an execution/write verb', async () => {
+test('trusted verbs can still be opted in explicitly through gate.autoAllow', () => {
+  const config = resolveConfig({ gate: { autoAllow: ['git status', 'npm test', 'Get-Content'] } })
+  assert.equal(isAutoAllowed('git status --short', config.gate.autoAllow), 'git status')
+  assert.equal(isAutoAllowed('npm test -- --run', config.gate.autoAllow), 'npm test')
+  assert.equal(isAutoAllowed('cat .env', config.gate.autoAllow), null,
+    'an unlisted command still reaches the model')
+})
+
+test('the shipped bundle patch no longer inlines read/build/git verbs', async () => {
   const { readFile } = await import('node:fs/promises')
   const patch = await readFile(new URL('../cordis.patch.yml', import.meta.url), 'utf8')
-  for (const entry of ['git log', 'git diff', 'git branch', 'find', 'env']) {
+  for (const entry of ['git status', 'Get-ChildItem', 'Get-Content', 'Test-Path', 'Select-String', 'npm test', 'npm ci', 'python -m pytest', 'go test', 'cargo build']) {
     assert.ok(!patch.includes(`- '${entry}'`), `cordis.patch.yml still inlines ${entry}`)
   }
+  assert.ok(!/^\s*autoAllow:/mu.test(patch), 'cordis.patch.yml should use the conservative code default')
 })
 
 test('clampState keeps both ends so a destructive tail stays visible', () => {

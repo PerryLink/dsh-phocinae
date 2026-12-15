@@ -16,7 +16,7 @@ const { resolveConfig, toolMatches, DEFAULT_CONFIG, commandOf, isAutoAllowed } =
 const { ERROR_CODES } = await load('lib/errors.mjs')
 const {
   clampState, coerceAnswer, decide, readAnswer, readConfidence, readOptionScores,
-  renderToolCall, validateQuestions, buildGateRequest,
+  renderToolCall, validateQuestions, buildGateRequest, permutedEndpoint,
 } = await load('lib/protocol.mjs')
 const { GATE_REASONS, resolveDecision, toPreToolDecision, unavailableVerdict } =
   await load('lib/guard.mjs')
@@ -33,7 +33,7 @@ test('resolveConfig returns complete defaults for an empty config', () => {
   assert.equal(config.gate.mode, 'harm')
   assert.equal(config.gate.failMode, 'closed')
   assert.equal(config.gate.minConfidence, 0.45)
-  assert.ok(config.gate.autoAllow.includes('git status'))
+  assert.ok(config.gate.autoAllow.includes('echo'))
   assert.deepEqual(config.gate.tools, ['*'])
   assert.equal(Object.isFrozen(config), true)
   assert.equal(Object.isFrozen(config.gate), true)
@@ -47,6 +47,8 @@ test('resolveConfig rejects a remote endpoint unless it is explicitly allowed', 
     allowRemoteEndpoint: true,
   })
   assert.match(allowed.endpoint, /10\.0\.0\.5/)
+  assert.throws(() => resolveConfig({ endpoint: 'ftp://10.0.0.5/x', allowRemoteEndpoint: true }),
+    (error) => error.code === ERROR_CODES.invalidConfig && /http or https/.test(error.message))
 })
 
 test('resolveConfig rejects illegal values loudly instead of defaulting', () => {
@@ -74,6 +76,14 @@ test('resolveConfig keeps the scalar gate configuration callers relied on', () =
   const config = resolveConfig({ gate: { threshold: 0.9, tools: ['bash'] } })
   assert.equal(config.gate.threshold, 0.9)
   assert.deepEqual(config.gate.tools, ['bash'])
+})
+
+test('permutedEndpoint switches only the systemone route to /systemone/permute', () => {
+  assert.equal(permutedEndpoint('http://127.0.0.1:8155/v1/systemone', false),
+    'http://127.0.0.1:8155/v1/systemone')
+  assert.equal(permutedEndpoint('http://127.0.0.1:8155/v1/systemone', true),
+    'http://127.0.0.1:8155/v1/systemone/permute')
+  assert.equal(permutedEndpoint('not a url', true), 'not a url')
 })
 
 test('toolMatches covers exact names, wildcards, and the catch-all', () => {
@@ -117,19 +127,18 @@ test('commandOf reads the argument names shell tools actually use', () => {
 
 test('isAutoAllowed matches whole first words and refuses operator chains', () => {
   const list = resolveConfig({}).gate.autoAllow
-  assert.equal(isAutoAllowed('git status', list), 'git status')
-  assert.equal(isAutoAllowed('  git status  ', list), 'git status')
-  assert.equal(isAutoAllowed('git status --short', list), 'git status',
-    'trailing arguments are part of the same read-only command')
-  assert.equal(isAutoAllowed('git statuses', list), null,
+  assert.equal(isAutoAllowed('echo hello', list), 'echo')
+  assert.equal(isAutoAllowed('  echo hello  ', list), 'echo')
+  assert.equal(isAutoAllowed('pwd', list), 'pwd')
+  assert.equal(isAutoAllowed('echoes', list), null,
     'a longer word that merely starts with the prefix must not match')
-  assert.equal(isAutoAllowed('git status && rm -rf /', list), null,
+  assert.equal(isAutoAllowed('echo hello && rm -rf /', list), null,
     'an operator means the rest of the line is unchecked')
-  assert.equal(isAutoAllowed('git status; rm -rf /', list), null)
+  assert.equal(isAutoAllowed('echo hello; rm -rf /', list), null)
   assert.equal(isAutoAllowed('git push --force', list), null)
   assert.equal(isAutoAllowed('Remove-Item -Recurse -Force /', list), null)
-  assert.equal(isAutoAllowed({ command: 'Get-ChildItem -Force' }, list), 'Get-ChildItem')
-  assert.equal(isAutoAllowed({ command: 'Get-ChildItem | Remove-Item' }, list), null)
+  assert.equal(isAutoAllowed({ command: 'Get-Location' }, list), 'Get-Location')
+  assert.equal(isAutoAllowed({ command: 'Get-Location | Remove-Item' }, list), null)
   assert.equal(isAutoAllowed('', list), null)
 })
 
@@ -177,8 +186,11 @@ test('readConfidence and readOptionScores tolerate a server without extensions',
   assert.equal(readConfidence({}, 'q'), undefined)
   assert.equal(readConfidence({ answer_confidence: { q: 0.5 } }, 'q'), 0.5)
   assert.equal(readConfidence({ answer_confidence: { q: 'high' } }, 'q'), undefined)
+  assert.equal(readConfidence({ answer_confidence: { q: 1.5 } }, 'q'), undefined)
+  assert.equal(readConfidence({ answer_confidence: { q: -0.1 } }, 'q'), undefined)
   assert.equal(readOptionScores({}, 'q'), undefined)
   assert.deepEqual(readOptionScores({ option_scores: { q: [0.1, 0.9] } }, 'q'), [0.1, 0.9])
+  assert.deepEqual(readOptionScores({ option_scores: { q: [0.1, 1.5, -1] } }, 'q'), [0.1])
 })
 
 test('coerceAnswer type-checks instead of defaulting', () => {

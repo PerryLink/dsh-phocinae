@@ -47,7 +47,19 @@ Two further refusals to guess:
 
 `gate.autoAllow` entries are matched against the **whole** command, and a command containing any shell operator — `;`, `&`, `|`, `>`, `<`, backtick, `$`, `(`, `)`, `{`, `}`, `[`, `]`, newline, backslash, `!` — is refused by the fast path and sent to the model.
 
-This rule is the reason the list is safe. `git status` is a read; `git status && curl … | sh` is not, and a naive prefix match would have approved it. An allow-list **entry** containing an operator is rejected at activation, so the list cannot be made to contain a bypass by editing a config file.
+This rule is necessary but not sufficient. A prefix match cannot inspect arguments, so the **shipped default list is only seven harmless introspection commands** — `pwd`, `whoami`, `uname`, `echo`, `true`, `Get-Date`, `Get-Location` — and the bundle patch no longer overrides it. File-content readers (`cat`, `grep`, `Get-Content`, `Select-String`), environment dumps (`printenv`, `Get-ChildItem Env:`), repository commands that may run hooks (`git status`), and build/test/install runners (`npm test`, `npm ci`, `python -m pytest`, `cargo build`) are deliberately **not** auto-allowed: before a human sees the call they can read secrets or execute repository-controlled code. They remain available as explicit opt-ins through `gate.autoAllow`, where the operator accepts that risk. An allow-list **entry** containing an operator is rejected at activation, so the list cannot be made to contain a bypass by editing a config file.
+
+Example opt-in for a trusted repository:
+
+```yaml
+- id: phocinae
+  config:
+    gate:
+      autoAllow:
+        - 'git status'
+        - 'ls'
+        - 'npm test'
+```
 
 Set `gate.autoAllow: []` to send every covered tool call through the model. Expect a review for most of them: the model's confidence is compressed, so removing the list makes the gate noisy rather than strict.
 
@@ -101,7 +113,7 @@ Open a private security advisory on the repository, or a minimal issue that desc
 
 ## Known limitations
 
-- The decision model is small. Its confidence is compressed (mostly 0.27–0.54 for a correct `harmless`), which is why the auto-allow list carries routine traffic.
+- The decision model is small. Its confidence is compressed (mostly 0.27–0.54 for a correct `harmless`), which is why the earlier broad auto-allow list carried routine traffic. The shipped default is now deliberately narrow for the security reasons above; add trusted prefixes explicitly if the extra local-model latency matters more than that hardening.
 - The gate's `harm` question and its auto-allow list were tuned on a 53-command set. That is a small sample, written by the plugin's author, and it is not a substitute for evaluating the gate against your own command traffic. `bench/gate-bench.mjs` exists so you can do that; replace `bench/cases.json` with your own labelled commands.
 - The gate screens `tools/pre-execute`. Anything that does not dispatch through the tool registry is outside its reach.
 - `--real-endpoint` in the integration harness and `allowRemoteEndpoint` in the config are the only two ways the plugin is ever pointed away from loopback, and both are explicit.

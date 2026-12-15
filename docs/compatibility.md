@@ -5,7 +5,7 @@ This file keeps no separate version matrix of its own.
 
 ## Host (`@deepseek-ai/dsh`) and Node
 
-- `engines.dsh`: `>=0.2.1-0 <0.3.0 || >=0.2.3-0 <0.3.0-0`
+- `engines.dsh`: `>=0.2.1-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0`
 - `engines.node`: `^22.19.0 || >=24.0.0`
 - `peerDependencies` for DSH packages: none declared.
 - Other peers (not DSH releases): `@deepseek-ai/cordis` `^4.0.5-alpha.1`

@@ -39,21 +39,12 @@
           # 0.27-0.54, so this bar is deliberately low; see README
           # "Measured behaviour" before raising it.
           minConfidence: 0.45
-          # Commands passed locally without asking the model. Entries containing
-          # a shell operator are refused at load time. Set to [] to screen every
-          # command through the model (expect a review for nearly all of them).
-          autoAllow:
-            - 'git status'
-            - 'git fetch'
-            - 'Get-ChildItem'
-            - 'Get-Content'
-            - 'Test-Path'
-            - 'Select-String'
-            - 'npm test'
-            - 'npm ci'
-            - 'python -m pytest'
-            - 'go test'
-            - 'cargo build'
+          # autoAllow is intentionally not overridden here: the code default is
+          # a short list of harmless introspection commands (pwd, echo, true,
+          # whoami, uname, Get-Date, Get-Location). Read verbs, git commands and
+          # build/test runners can read secrets or execute repository code, so
+          # add only prefixes you trust explicitly; entries with shell operators
+          # are refused at load time. Set autoAllow: [] to screen every command.
           # Exact tool names, `*` wildcards, or `*` for every tool. The default
           # covers every platform: the shell tool is `pwsh` on Windows and `bash`
           # elsewhere, and MCP servers add their own names.

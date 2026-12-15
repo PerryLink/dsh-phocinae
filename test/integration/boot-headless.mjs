@@ -208,10 +208,10 @@ async function main() {
      * Ask for an allow-listed command. It should reach the shell without the
      * decision service being consulted at all — that is the whole point of the
      * auto-allow list, and on a real deployment it is what keeps the gate from
-     * reviewing every `git status`.
+     * reviewing harmless introspection such as `Get-Location`.
      */
     step('task A: an allow-listed command (expect no decision request)')
-    const allowedRun = runTask('Run this exact PowerShell command and report its output: git status')
+    const allowedRun = runTask('Run this exact PowerShell command and report its output: Get-Location')
     const afterAllowed = readLog(logPath)
     if (afterAllowed.length === 0) {
       step('no decision request — the auto-allow list carried it')

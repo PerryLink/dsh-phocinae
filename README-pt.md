@@ -18,7 +18,7 @@ Uma camada de decisão não generativa para o DeepSeek Harness: `phocinae_ask` r
 [Instalação](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidade)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidade)
 [![npm](https://img.shields.io/npm/v/dsh-phocinae?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-phocinae)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#compatibilidade)
 
@@ -190,7 +190,7 @@ Chaves mais usadas:
 | `gate.mode` | `harm` | `harm` / `tri-state` / `noul` / `off` |
 | `gate.tools` | `['*']` | Ferramentas a filtrar: nome exato, glob ou `*` |
 | `gate.failMode` | `closed` | `closed` manda para uma pessoa se o serviço cair; `open` libera |
-| `gate.autoAllow` | cerca de 89 verbos de leitura/build (o bundle patch embute 11 deles) | Prefixos de comando liberados sem consultar o modelo; entrada com operador de shell é recusada no carregamento |
+| `gate.autoAllow` | 7 verbos de introspecção inofensivos (`pwd`, `whoami`, `uname`, `echo`, `true`, `Get-Date`, `Get-Location`); o bundle patch usa esse padrão de código | Prefixos de comando liberados sem consultar o modelo; leitores/git/build-test exigem opt-in; entrada com operador de shell é recusada no carregamento |
 
 <details>
 <summary>Tabela completa de configuração (17 chaves)</summary>
@@ -212,10 +212,12 @@ Chaves mais usadas:
 | `gate.failMode` | `closed` | `closed` manda para uma pessoa se o serviço cair; `open` libera |
 | `gate.riskyDecision` | `deny` | Se um veredito `risky` com confiança vira `deny` ou `ask` |
 | `gate.minConfidence` | `0.45` | Confiança que um `allow` precisa; abaixo disso a chamada vai para uma pessoa (a confiança do modelo é comprimida, daí o limiar baixo) |
-| `gate.autoAllow` | cerca de 89 verbos de leitura/build (o bundle patch embute 11 deles) | Prefixos de comando liberados sem consultar o modelo; entrada com operador de shell é recusada no carregamento |
+| `gate.autoAllow` | 7 verbos de introspecção inofensivos (`pwd`, `whoami`, `uname`, `echo`, `true`, `Get-Date`, `Get-Location`); o bundle patch usa esse padrão de código | Prefixos de comando liberados sem consultar o modelo; leitores/git/build-test exigem opt-in; entrada com operador de shell é recusada no carregamento |
 | `gate.audit` | `true` | Uma linha de log do host por veredito (ferramenta, veredito, motivo, confiança) |
 
 </details>
+
+**`gate.autoAllow` agora é opt-in por padrão.** A antiga lista ampla de leitura/build podia ler conteúdo arbitrário, expor variáveis de ambiente/credenciais remotas ou executar código de build/test do repositório antes de qualquer pessoa ver a chamada; por isso o valor padrão mantém só sete comandos de introspecção inofensivos: `pwd`, `whoami`, `uname`, `echo`, `true`, `Get-Date`, `Get-Location` (e o bundle patch não sobrescreve mais a lista). Adicione explicitamente os prefixos confiáveis — por exemplo `git status`, `ls` ou `npm test` — aceitando que seus argumentos podem ler arquivos ou executar código; entradas continuam sem poder conter operadores de shell. O número 16/22 da lista em «Dados medidos» foi medido com a lista ampla anterior.
 
 Para usar só as ferramentas e não filtrar nada:
 
@@ -290,7 +292,7 @@ Dá para ligar `escalate` a um modelo grande, mas faça as contas primeiro: o mo
 ## Limitações conhecidas
 
 - **Não gera.** Não escreve, resume, traduz, responde perguntas de conhecimento nem raciocina sobre documentos longos; perguntar mesmo assim devolve uma resposta confiante e vazia.
-- **A confiança é comprimida.** No conjunto de 53 comandos a confiança de `allow` no `tri-state` fica em 0.27–0.54; em 2000 decisões typed a mediana é 0.629. Por isso a lista de auto-permissão é necessidade, não otimização: tire-a e os 22 comandos benignos vão para uma pessoa.
+- **A confiança é comprimida.** No conjunto de 53 comandos a confiança de `allow` no `tri-state` fica em 0.27–0.54; em 2000 decisões typed a mediana é 0.629. A antiga lista ampla compensava essa compressão; por segurança, o padrão atual é deliberadamente estreito, então comandos rotineiros são filtrados (21 ms local ou uma pessoa com baixa confiança). Adicione prefixos confiáveis via `gate.autoAllow` se preferir o compromisso anterior.
 - **O recall de `noul` é 0.00.** Ele é mantido só para que um deployment existente compare o antigo com o novo no próprio tráfego; não é o padrão e deployments novos não deveriam usá-lo.
 - **O «economiza 82% com τ=0.6» do cartão do modelo não se aplica.** Esse 82% pertence a τ≈0.50, onde a precisão já caiu para 0.7065; nesta carga τ=0.60 economiza apenas 9.2% e pontua abaixo de só local.
 - **Precisa de um segundo processo Python.** O plugin não faz inferência: `phocinae-server` e um checkpoint de ~330 MB precisam estar rodando localmente, com `/health` acessível.
@@ -299,7 +301,7 @@ Dá para ligar `escalate` a um modelo grande, mas faça as contas primeiro: o mo
 
 ## Interoperabilidade com outros plugins de DSH
 
-Verificado contra o corredor de DSH para o qual este README é publicado (`>=0.2.1-0 <0.3.0`) e contra a composição real de `test/integration/boot-headless.mjs`.
+Verificado contra o corredor de DSH para o qual este README é publicado (`>=0.2.1-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0`) e contra a composição real de `test/integration/boot-headless.mjs`.
 
 Este plugin **não interfere** em outros plugins:
 
@@ -316,9 +318,9 @@ Este plugin **não interfere** em outros plugins:
 
 | Superfície | Estado |
 |---|---|
-| Harness | DSH `>=0.2.1-0 <0.3.0`: a linha do bundle monta `phocinae_ask`, `phocinae_gate`, o portão `tools/pre-execute` e a skill `phocinae` |
+| Harness | DSH `>=0.2.1-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0`: a linha do bundle monta `phocinae_ask`, `phocinae_gate`, o portão `tools/pre-execute` e a skill `phocinae` |
 | Node | `^22.19.0 \|\| >=24.0.0` |
-| Plataformas | Onde o DSH rodar; `gate.tools` cobre `pwsh` e `bash` por padrão, e a lista de auto-permissão inclui verbos de leitura de PowerShell e POSIX |
+| Plataformas | Onde o DSH rodar; `gate.tools` cobre `pwsh` e `bash` por padrão, e a lista de auto-permissão padrão contém só verbos de introspecção inofensivos de PowerShell e POSIX (`pwd`, `echo`, `true`, `whoami`, `uname`, `Get-Date`, `Get-Location`) |
 | Serviço de decisão | `phocinae-server` acessível em `127.0.0.1:8155`, com `/health` devolvendo `{"status":"ok","model_loaded":true}` |
 
 ## Ecossistema e qualidade

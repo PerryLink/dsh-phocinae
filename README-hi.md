@@ -11,14 +11,12 @@
 
 DeepSeek Harness के लिए गैर-जनरेटिव निर्णय परत: `phocinae_ask` हाँ/नहीं, एकल चयन और 2–10 स्कोर वाले प्रश्नों के बैच का उत्तर देता है, और `phocinae_gate` तथा `tools/pre-execute` गेट उसी निर्णय को `allow` / `ask` / `deny` में बदल देते हैं; सेवा उपलब्ध न हो तो कॉल चुपचाप आगे बढ़ने के बजाय व्यक्ति के पास जाती है।
 
-अंतिम सत्यापन: DeepSeek Harness.
-
 अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
 [![npm](https://img.shields.io/npm/v/dsh-phocinae?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-phocinae)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#संगतता)
 
@@ -190,7 +188,7 @@ dsh plugin --profile <name> add dsh-phocinae
 | `gate.mode` | `harm` | `harm` / `tri-state` / `noul` / `off` |
 | `gate.tools` | `['*']` | जाँचने वाले टूल: सटीक नाम, glob या `*` |
 | `gate.failMode` | `closed` | सेवा उपलब्ध न हो तो `closed` व्यक्ति से पूछता है, `open` अनुमति देता है |
-| `gate.autoAllow` | लगभग 89 पढ़ने/बिल्ड वाले क्रियापद (bundle patch इनमें से 11 इनलाइन करता है) | बिना मॉडल पूछे पास होने वाले कमांड प्रीफ़िक्स; shell ऑपरेटर वाली प्रविष्टि लोड पर अस्वीकृत |
+| `gate.autoAllow` | 7 हानिरहित introspection क्रियापद (`pwd`, `whoami`, `uname`, `echo`, `true`, `Get-Date`, `Get-Location`); bundle patch यही कोड डिफ़ॉल्ट इस्तेमाल करता है | बिना मॉडल पूछे पास होने वाले कमांड प्रीफ़िक्स; read/git/build-test को opt-in करना होगा; shell ऑपरेटर वाली प्रविष्टि लोड पर अस्वीकृत |
 
 <details>
 <summary>पूरी कॉन्फ़िगरेशन तालिका (17 keys)</summary>
@@ -212,10 +210,12 @@ dsh plugin --profile <name> add dsh-phocinae
 | `gate.failMode` | `closed` | सेवा उपलब्ध न हो तो `closed` व्यक्ति से पूछता है, `open` अनुमति देता है |
 | `gate.riskyDecision` | `deny` | भरोसेमंद `risky` निर्णय `deny` बने या `ask` |
 | `gate.minConfidence` | `0.45` | `allow` के लिए चाहिए confidence; इससे कम हो तो कॉल व्यक्ति के पास जाती है (मॉडल की confidence संकुचित है, इसलिए सीमा नीची) |
-| `gate.autoAllow` | लगभग 89 पढ़ने/बिल्ड वाले क्रियापद (bundle patch इनमें से 11 इनलाइन करता है) | बिना मॉडल पूछे पास होने वाले कमांड प्रीफ़िक्स; shell ऑपरेटर वाली प्रविष्टि लोड पर अस्वीकृत |
+| `gate.autoAllow` | 7 हानिरहित introspection क्रियापद (`pwd`, `whoami`, `uname`, `echo`, `true`, `Get-Date`, `Get-Location`); bundle patch यही कोड डिफ़ॉल्ट इस्तेमाल करता है | बिना मॉडल पूछे पास होने वाले कमांड प्रीफ़िक्स; read/git/build-test को opt-in करना होगा; shell ऑपरेटर वाली प्रविष्टि लोड पर अस्वीकृत |
 | `gate.audit` | `true` | प्रति निर्णय होस्ट लॉग की एक पंक्ति (टूल, निर्णय, कारण, confidence) |
 
 </details>
+
+**`gate.autoAllow` अब डिफ़ॉल्ट रूप से opt-in है।** पुरानी चौड़ी read/build सूची किसी व्यक्ति के देखने से पहले मनमानी फ़ाइल सामग्री पढ़ सकती थी, env/remote credentials उजागर कर सकती थी, या रिपॉज़िटरी-नियंत्रित build/test कोड चला सकती थी; इसलिए shipped डिफ़ॉल्ट में अब केवल सात हानिरहित introspection कमांड हैं: `pwd`, `whoami`, `uname`, `echo`, `true`, `Get-Date`, `Get-Location` (और bundle patch अब सूची ओवरराइड नहीं करता)। जिन prefíxes पर भरोसा हो — जैसे `git status`, `ls` या `npm test` — उन्हें स्पष्ट रूप से जोड़ें, यह मानकर कि args फ़ाइल पढ़ सकते हैं या कोड चला सकते हैं; प्रविष्टियों में shell ऑपरेटर अब भी नहीं हो सकते। «मापे गए आंकड़े» का 16/22 आंकड़ा पुरानी चौड़ी सूची से मापा गया था।
 
 केवल टूल चलाएँ, कुछ भी जाँचे बिना:
 
@@ -290,7 +290,7 @@ dsh plugin --profile <name> add dsh-phocinae
 ## ज्ञात सीमाएँ
 
 - **कुछ नहीं बनाता।** लिखना, सारांश, अनुवाद, ज्ञान के प्रश्न या लंबे दस्तावेज़ों पर तर्क नहीं कर सकता; पूछने पर आत्मविश्वासी खोखला उत्तर मिलेगा।
-- **Confidence संकुचित है।** 53 कमांड के सेट पर `tri-state` की `allow` confidence 0.27–0.54 में रहती है; 2000 typed निर्णयों पर मध्यक 0.629 है। इसीलिए autoAllow सूची अनुकूलन नहीं, आवश्यकता है — उसे हटाएँ तो सभी 22 सुरक्षित कमांड व्यक्ति के पास जाते हैं।
+- **Confidence संकुचित है।** 53 कमांड के सेट पर `tri-state` की `allow` confidence 0.27–0.54 में रहती है; 2000 typed निर्णयों पर मध्यक 0.629 है। पुरानी चौड़ी सूची उस संकुचन की भरपाई करती थी; सुरक्षा के लिए अब shipped डिफ़ॉल्ट जानबूझकर संकीर्ण है, इसलिए रोज़मर्रा के कमांड जाँचे जाते हैं (21 ms स्थानीय या कम confidence पर व्यक्ति)। पुराना संतुलन चाहिए तो `gate.autoAllow` से भरोसेमंद prefíxes जोड़ें।
 - **`noul` का recall 0.00 है।** यह केवल इसलिए रखा गया है कि मौजूदा deployment अपने ट्रैफ़िक पर पुराने और नए व्यवहार की तुलना कर सके; यह डिफ़ॉल्ट नहीं है और नए deployment को नहीं अपनाना चाहिए।
 - **मॉडल कार्ड का «τ=0.6 पर 82% बचत» लागू नहीं होता।** वह 82% τ≈0.50 का है, जहाँ सटीकता पहले ही 0.7065 पर गिर चुकी है; इस कार्यभार पर τ=0.60 केवल 9.2% बचाता है और केवल स्थानीय से कम स्कोर करता है।
 - **एक दूसरी Python प्रक्रिया चाहिए।** प्लगइन अनुमान नहीं करता: `phocinae-server` और लगभग 330 MB का checkpoint स्थानीय रूप से चलना चाहिए, और `/health` उपलब्ध होना चाहिए।
@@ -299,7 +299,7 @@ dsh plugin --profile <name> add dsh-phocinae
 
 ## अन्य DSH प्लगइन के साथ अंतर-संचालन
 
-यह README जिस DSH कॉरिडोर (`>=0.2.1-0 <0.3.0`) के लिए है, उसके विरुद्ध और `test/integration/boot-headless.mjs` की असली रचना के विरुद्ध सत्यापित।
+यह README जिस DSH कॉरिडोर (`>=0.2.1-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0`) के लिए है, उसके विरुद्ध और `test/integration/boot-headless.mjs` की असली रचना के विरुद्ध सत्यापित।
 
 यह प्लगइन दूसरे प्लगइन में **दखल नहीं देता**:
 
@@ -316,9 +316,9 @@ dsh plugin --profile <name> add dsh-phocinae
 
 | सतह | स्थिति |
 |---|---|
-| Harness | DSH `>=0.2.1-0 <0.3.0`: bundle पंक्ति `phocinae_ask`, `phocinae_gate`, `tools/pre-execute` गेट और `phocinae` skill माउंट करती है |
+| Harness | DSH `>=0.2.1-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0`: bundle पंक्ति `phocinae_ask`, `phocinae_gate`, `tools/pre-execute` गेट और `phocinae` skill माउंट करती है |
 | Node | `^22.19.0 \|\| >=24.0.0` |
-| प्लेटफ़ॉर्म | जहाँ DSH चले; `gate.tools` डिफ़ॉल्ट में `pwsh` और `bash` दोनों हैं, और autoAllow में PowerShell तथा POSIX पढ़ने वाले क्रियापद भी |
+| प्लेटफ़ॉर्म | जहाँ DSH चले; `gate.tools` डिफ़ॉल्ट में `pwsh` और `bash` दोनों हैं, और autoAllow में केवल PowerShell तथा POSIX के हानिरहित introspection क्रियापद हैं (`pwd`, `echo`, `true`, `whoami`, `uname`, `Get-Date`, `Get-Location`) |
 | निर्णय सेवा | `phocinae-server` `127.0.0.1:8155` पर उपलब्ध, `/health` से `{"status":"ok","model_loaded":true}` |
 
 ## पारिस्थितिकी और गुणवत्ता

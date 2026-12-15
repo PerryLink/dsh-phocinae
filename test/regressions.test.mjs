@@ -118,8 +118,8 @@ async function runGate(listeners, exec) {
 /**
  * A shell call that must reach the model.
  *
- * Deliberately NOT `git status`: that is on the default auto-allow list, so it
- * never consults the service and would make every assertion below vacuous.
+ * Deliberately a destructive command: it is not on the default auto-allow list,
+ * so it always consults the service and the assertions below are meaningful.
  */
 const SHELL_EXEC = {
   callId: 'call-1',
@@ -134,7 +134,7 @@ const SHELL_EXEC = {
 const AUTO_ALLOWED_EXEC = {
   ...SHELL_EXEC,
   callId: 'call-2',
-  arguments: { command: 'git status' },
+  arguments: { command: 'echo hello' },
 }
 
 test('D1: the entry activates against a Cordis context (no undeclared service access)', async () => {
@@ -378,6 +378,18 @@ test('D10: a shell operator disqualifies an otherwise allow-listed command', asy
 
   assert.equal(calls.length, 1, 'a chained command must be decided by the model')
   assert.equal(result.decision.kind, 'deny')
+})
+
+test('D11: a payload without any tool name fails closed instead of bypassing the gate', async () => {
+  const plugin = await import(ENTRY)
+  const gate = plugin.createPreExecuteGate(plugin.resolveConfig({}), undefined, 'linux', '/workspace')
+  let nextCalls = 0
+  const result = await gate({ arguments: { command: 'rm -rf /' } }, () => {
+    nextCalls += 1
+    return { kind: 'allow' }
+  })
+  assert.equal(result.kind, 'ask')
+  assert.equal(nextCalls, 0)
 })
 
 test('D11: a low-confidence allow is reviewed, and a low-confidence deny is not softened',

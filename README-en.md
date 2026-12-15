@@ -16,7 +16,7 @@ Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
 [![npm](https://img.shields.io/npm/v/dsh-phocinae?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-phocinae)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#compatibility)
 
@@ -188,7 +188,7 @@ Most-used keys:
 | `gate.mode` | `harm` | `harm` / `tri-state` / `noul` / `off` |
 | `gate.tools` | `['*']` | Tool names to screen: exact, glob or `*` |
 | `gate.failMode` | `closed` | `closed` routes to a human when the service is unreachable, `open` allows |
-| `gate.autoAllow` | about 89 read-only/build verbs (the bundle patch inlines 11 of them) | Command prefixes passed without the model; an entry with a shell operator is refused at load |
+| `gate.autoAllow` | 7 harmless introspection verbs (`pwd`, `whoami`, `uname`, `echo`, `true`, `Get-Date`, `Get-Location`); the bundle patch uses this code default | Command prefixes passed without the model; read/git/build-test runners are opt-in; an entry with a shell operator is refused at load |
 
 <details>
 <summary>Full configuration table (17 keys)</summary>
@@ -210,10 +210,12 @@ Most-used keys:
 | `gate.failMode` | `closed` | `closed` routes to a human when the service is unreachable, `open` allows |
 | `gate.riskyDecision` | `deny` | Whether a confident `risky` verdict becomes `deny` or `ask` |
 | `gate.minConfidence` | `0.45` | Confidence an `allow` needs; below it the call goes to a human (the model's confidence is compressed, hence the low bar) |
-| `gate.autoAllow` | about 89 read-only/build verbs (the bundle patch inlines 11 of them) | Command prefixes passed without the model; an entry with a shell operator is refused at load |
+| `gate.autoAllow` | 7 harmless introspection verbs (`pwd`, `whoami`, `uname`, `echo`, `true`, `Get-Date`, `Get-Location`); the bundle patch uses this code default | Command prefixes passed without the model; read/git/build-test runners are opt-in; an entry with a shell operator is refused at load |
 | `gate.audit` | `true` | One host-log line per verdict (tool name, verdict, reason, confidence) |
 
 </details>
+
+**`gate.autoAllow` is opt-in by default.** The old broad read/build list could read arbitrary file contents, expose environment or remote credentials, or execute repository-controlled build/test code before any human saw the call, so the shipped default now contains only seven harmless introspection commands: `pwd`, `whoami`, `uname`, `echo`, `true`, `Get-Date`, `Get-Location` (and the bundle patch no longer overrides the list). Add prefixes you explicitly trust — for example `git status`, `ls`, or `npm test` — after accepting that their arguments may read files or run code; entries still cannot contain shell operators. The 16/22 allow-list figure in "Measured data" was recorded with the earlier broad list.
 
 To use only the tools and screen nothing:
 
@@ -288,7 +290,7 @@ You can pipe `escalate` into a large model, but do the arithmetic first: the loc
 ## Known limitations
 
 - **No generation.** It cannot write, summarise, translate, answer knowledge questions or reason over long documents; asking anyway returns a confident, empty answer.
-- **Confidence is compressed.** On the 53-command set the `tri-state` `allow` confidence sits in 0.27–0.54; on 2000 typed decisions the median is 0.629. That is why the allow-list is a necessity rather than an optimisation — remove it and all 22 benign commands go to a human.
+- **Confidence is compressed.** On the 53-command set the `tri-state` `allow` confidence sits in 0.27–0.54; on 2000 typed decisions the median is 0.629. The old broad allow-list compensated for that compression; the shipped default is now deliberately narrow for security, so routine commands are screened (21 ms local, or a human on low confidence). Add trusted prefixes via `gate.autoAllow` if you prefer the older trade-off.
 - **`noul` recall is 0.00.** It is kept only so an existing deployment can compare old against new on its own traffic; it is not the default and new deployments should not use it.
 - **The model card's "saves 82% at τ=0.6" does not apply.** The 82% belongs to τ≈0.50, where accuracy has already fallen to 0.7065; on this workload τ=0.60 saves only 9.2% and scores below local-only.
 - **It needs a second Python process.** The plugin does no inference: `phocinae-server` plus a ~330 MB checkpoint must be running locally, with `/health` reachable.
@@ -297,7 +299,7 @@ You can pipe `escalate` into a large model, but do the arithmetic first: the loc
 
 ## Interoperability with other DSH plugins
 
-Verified against the DSH corridor this README ships for (`>=0.2.1-0 <0.3.0`) and the real composition in `test/integration/boot-headless.mjs`.
+Verified against the DSH corridor this README ships for (`>=0.2.1-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0`) and the real composition in `test/integration/boot-headless.mjs`.
 
 This plugin **does not interfere** with other plugins:
 
@@ -314,9 +316,9 @@ This plugin **does not interfere** with other plugins:
 
 | Surface | Status |
 |---|---|
-| Harness | DSH `>=0.2.1-0 <0.3.0`: the bundle row mounts `phocinae_ask`, `phocinae_gate`, the `tools/pre-execute` gate and the `phocinae` skill |
+| Harness | DSH `>=0.2.1-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0`: the bundle row mounts `phocinae_ask`, `phocinae_gate`, the `tools/pre-execute` gate and the `phocinae` skill |
 | Node | `^22.19.0 \|\| >=24.0.0` |
-| Platforms | Anywhere DSH runs; `gate.tools` defaults cover `pwsh` and `bash`, and the allow-list holds both PowerShell and POSIX read verbs |
+| Platforms | Anywhere DSH runs; `gate.tools` defaults cover `pwsh` and `bash`, and the default allow-list holds harmless PowerShell and POSIX introspection verbs only (`pwd`, `echo`, `true`, `whoami`, `uname`, `Get-Date`, `Get-Location`) |
 | Decision service | `phocinae-server` reachable at `127.0.0.1:8155`, with `/health` returning `{"status":"ok","model_loaded":true}` |
 
 ## Ecosystem & quality
