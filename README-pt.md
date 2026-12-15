@@ -75,7 +75,7 @@ Caminho de uma decisão: o host chama `phocinae_ask`, `phocinae_gate`, ou o port
    dsh plugin --profile web add ./dsh-phocinae-<version>.tgz      # canal tarball: após npm pack
    ```
 
-   > Fixe `@0.2.7`: um `add dsh-phocinae` sem versão pode resolver para uma build antiga enquanto a janela `minimumReleaseAge` do pnpm segura uma release recente. Sem etapa de build: `index.mjs`, `tools.mjs` e `lib/` são os artefatos publicados. O latest atual do registro npm é 0.2.7; a 0.2.14 local ainda não foi publicada (aguardando o npm), então o canal npm instala a 0.2.7.
+   > Fixe `@0.2.7`: um `add dsh-phocinae` sem versão pode resolver para uma build antiga enquanto a janela `minimumReleaseAge` do pnpm segura uma release recente. Sem etapa de build: `index.mjs`, `tools.mjs` e `lib/` são os artefatos publicados. O latest atual do registro npm é 0.2.7; a 0.2.15 local ainda não foi publicada (aguardando o npm), então o canal npm instala a 0.2.7.
 
 2. **Configuração mínima** (o bundle patch já insere uma linha, então os padrões funcionam; para explicitar, assim):
 
