@@ -129,7 +129,13 @@ try {
   const host = makeHost()
   // A named tool list on purpose: the default is `['*']`, and pinning `pwsh`
   // here is what lets the last assertion prove an ungated tool is skipped.
-  plugin.default(host.ctx, { endpoint: ENDPOINT, timeoutMs: 5000, gate: { tools: ['pwsh'] } })
+  plugin.default(host.ctx, {
+    endpoint: ENDPOINT,
+    timeoutMs: 5000,
+    // The default auto-allow list is deliberately tiny; opt this fixture's
+    // read-only command in explicitly so the allow/operator checks stay covered.
+    gate: { tools: ['pwsh'], autoAllow: ['git status'] },
+  })
   assert.deepEqual(host.registered.map((t) => t.name).sort(),
     ['phocinae_ask', 'phocinae_gate'])
   assert.deepEqual(host.skills.map((s) => s.name), ['phocinae'],

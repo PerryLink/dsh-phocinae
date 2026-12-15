@@ -73,7 +73,7 @@ dsh plugin --profile <name> add dsh-phocinae
    dsh plugin --profile web add ./dsh-phocinae-<version>.tgz      # tarball 通道：npm pack 后
    ```
 
-   > 请固定 `@0.2.7`：直接 `add dsh-phocinae` 可能在 pnpm 的 `minimumReleaseAge` 窗口内解析到更旧的构建。无构建步骤——`index.mjs`、`tools.mjs` 与 `lib/` 即发布产物。npm registry 目前的 latest 是 0.2.7；本地 0.2.13 尚未发布（等 npm），所以 npm 通道装到的是 0.2.7。
+   > 请固定 `@0.2.7`：直接 `add dsh-phocinae` 可能在 pnpm 的 `minimumReleaseAge` 窗口内解析到更旧的构建。无构建步骤——`index.mjs`、`tools.mjs` 与 `lib/` 即发布产物。npm registry 目前的 latest 是 0.2.7；本地 0.2.14 尚未发布（等 npm），所以 npm 通道装到的是 0.2.7。
 
 2. **最小配置**（bundle patch 已自动插入一行，默认即可用；要显式写就这样）：
 

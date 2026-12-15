@@ -2,9 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.14] - 2026-12-15
+
 ### Fixed
 
-- Docs: all five READMEs pinned `dsh-phocinae@0.2.9`, a version that is not on npm (the registry `latest` is 0.2.7 and 0.2.8–0.2.12 are unpublished), so following the npm quickstart failed. The install example, the pin note and the troubleshooting row now pin the installable `@0.2.7` and state that the local 0.2.12 is waiting on npm. No code/API change.
+- Release 0.2.14: five-language README pin notes now state that the local 0.2.14 build is waiting on npm while the registry latest remains 0.2.7; published as GitHub Release only.
+- Security, correctness, documentation, and DSH 0.3.x compatibility fixes from the 2026-12-14 audit; peer dependencies and docs aligned to the 0.3 line.
 
 ## [0.2.13] - 2026-12-13
 
