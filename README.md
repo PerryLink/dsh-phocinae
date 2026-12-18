@@ -11,7 +11,7 @@
 
 面向 DeepSeek Harness 的非生成式决策层：`phocinae_ask` 回答批量的是/否、单选与 2–10 评分，`phocinae_gate` 与 `tools/pre-execute` 门把同一个判断变成 `allow` / `ask` / `deny`，服务不可达时转人工而不是静默放行。
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -73,7 +73,7 @@ dsh plugin --profile <name> add dsh-phocinae
    dsh plugin --profile web add ./dsh-phocinae-<version>.tgz      # tarball 通道：npm pack 后
    ```
 
-   > 请固定 `@0.2.7`：直接 `add dsh-phocinae` 可能在 pnpm 的 `minimumReleaseAge` 窗口内解析到更旧的构建。无构建步骤——`index.mjs`、`tools.mjs` 与 `lib/` 即发布产物。npm registry 目前的 latest 是 0.2.7；本地 0.2.15 尚未发布（等 npm），所以 npm 通道装到的是 0.2.7。
+   > 请固定 `@0.2.7`：直接 `add dsh-phocinae` 可能在 pnpm 的 `minimumReleaseAge` 窗口内解析到更旧的构建。无构建步骤——`index.mjs`、`tools.mjs` 与 `lib/` 即发布产物。npm registry 目前的 latest 是 0.2.7；本地 0.2.16 尚未发布（等 npm），所以 npm 通道装到的是 0.2.7。
 
 2. **最小配置**（bundle patch 已自动插入一行，默认即可用；要显式写就这样）：
 

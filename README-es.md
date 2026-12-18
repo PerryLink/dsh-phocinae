@@ -11,7 +11,7 @@
 
 Una capa de decisión no generativa para DeepSeek Harness: `phocinae_ask` responde lotes de preguntas sí/no, de opción única y de puntuación 2–10, mientras que `phocinae_gate` y la puerta `tools/pre-execute` convierten el mismo juicio en `allow` / `ask` / `deny`; si el servicio no responde, la llamada pasa a una persona en lugar de dejar pasar en silencio.
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalación](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -73,7 +73,7 @@ Ruta de una decisión: el host llama a `phocinae_ask`, a `phocinae_gate`, o la p
    dsh plugin --profile web add ./dsh-phocinae-<version>.tgz      # canal tarball: tras npm pack
    ```
 
-   > Fija `@0.2.7`: un `add dsh-phocinae` sin versión puede resolver a una compilación anterior mientras la ventana `minimumReleaseAge` de pnpm retiene una release reciente. Sin paso de compilación: `index.mjs`, `tools.mjs` y `lib/` son los artefactos publicados. El latest actual del registro npm es 0.2.7; la 0.2.15 local aún no se ha publicado (pendiente de npm), así que el canal npm instala 0.2.7.
+   > Fija `@0.2.7`: un `add dsh-phocinae` sin versión puede resolver a una compilación anterior mientras la ventana `minimumReleaseAge` de pnpm retiene una release reciente. Sin paso de compilación: `index.mjs`, `tools.mjs` y `lib/` son los artefactos publicados. El latest actual del registro npm es 0.2.7; la 0.2.16 local aún no se ha publicado (pendiente de npm), así que el canal npm instala 0.2.7.
 
 2. **Configuración mínima** (el bundle patch ya inserta una fila, así que los valores por defecto sirven; si prefieres explicitarlo, así):
 

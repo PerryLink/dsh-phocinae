@@ -11,7 +11,7 @@
 
 A non-generative decision layer for DeepSeek Harness: `phocinae_ask` answers batched yes/no, single-choice and 2–10 score questions, while `phocinae_gate` and the `tools/pre-execute` gate turn the same judgement into `allow` / `ask` / `deny` — and an unreachable service routes to a human instead of letting the call through silently.
 
-Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Last verified on DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -73,7 +73,7 @@ Path of one decision: the host calls `phocinae_ask`, `phocinae_gate`, or the aut
    dsh plugin --profile web add ./dsh-phocinae-<version>.tgz      # tarball channel: after npm pack
    ```
 
-   > Pin `@0.2.7`: a bare `add dsh-phocinae` can resolve to an older build while pnpm's `minimumReleaseAge` window holds a fresh release back. No build step — `index.mjs`, `tools.mjs` and `lib/` are the shipped artifacts. The npm registry's current latest is 0.2.7; the local 0.2.15 has not been published yet (waiting on npm), so the npm channel installs 0.2.7.
+   > Pin `@0.2.7`: a bare `add dsh-phocinae` can resolve to an older build while pnpm's `minimumReleaseAge` window holds a fresh release back. No build step — `index.mjs`, `tools.mjs` and `lib/` are the shipped artifacts. The npm registry's current latest is 0.2.7; the local 0.2.16 has not been published yet (waiting on npm), so the npm channel installs 0.2.7.
 
 2. **Minimal config** (the bundle patch already inserts a row, so the defaults work; spell it out like this if you prefer):
 

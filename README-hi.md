@@ -11,7 +11,7 @@
 
 DeepSeek Harness के लिए गैर-जनरेटिव निर्णय परत: `phocinae_ask` हाँ/नहीं, एकल चयन और 2–10 स्कोर वाले प्रश्नों के बैच का उत्तर देता है, और `phocinae_gate` तथा `tools/pre-execute` गेट उसी निर्णय को `allow` / `ask` / `deny` में बदल देते हैं; सेवा उपलब्ध न हो तो कॉल चुपचाप आगे बढ़ने के बजाय व्यक्ति के पास जाती है।
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -73,7 +73,7 @@ dsh plugin --profile <name> add dsh-phocinae
    dsh plugin --profile web add ./dsh-phocinae-<version>.tgz      # tarball चैनल: npm pack के बाद
    ```
 
-   > `@0.2.7` पिन करें: बिना संस्करण वाला `add dsh-phocinae` pnpm की `minimumReleaseAge` विंडो में पुरानी बिल्ड पर जा सकता है। कोई बिल्ड चरण नहीं — `index.mjs`, `tools.mjs` और `lib/` ही प्रकाशित आर्टिफ़ैक्ट हैं। npm registry का वर्तमान latest 0.2.7 है; स्थानीय 0.2.15 अभी प्रकाशित नहीं हुआ (npm की प्रतीक्षा), इसलिए npm चैनल 0.2.7 इंस्टॉल करता है।
+   > `@0.2.7` पिन करें: बिना संस्करण वाला `add dsh-phocinae` pnpm की `minimumReleaseAge` विंडो में पुरानी बिल्ड पर जा सकता है। कोई बिल्ड चरण नहीं — `index.mjs`, `tools.mjs` और `lib/` ही प्रकाशित आर्टिफ़ैक्ट हैं। npm registry का वर्तमान latest 0.2.7 है; स्थानीय 0.2.16 अभी प्रकाशित नहीं हुआ (npm की प्रतीक्षा), इसलिए npm चैनल 0.2.7 इंस्टॉल करता है।
 
 2. **न्यूनतम कॉन्फ़िगरेशन** (bundle patch पहले से एक पंक्ति जोड़ता है, इसलिए डिफ़ॉल्ट काम करते हैं; स्पष्ट लिखना हो तो ऐसे):
 
