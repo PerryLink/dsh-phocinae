@@ -73,7 +73,7 @@ Path of one decision: the host calls `phocinae_ask`, `phocinae_gate`, or the aut
    dsh plugin --profile web add ./dsh-phocinae-<version>.tgz      # tarball channel: after npm pack
    ```
 
-   > Pin `@0.2.7`: a bare `add dsh-phocinae` can resolve to an older build while pnpm's `minimumReleaseAge` window holds a fresh release back. No build step — `index.mjs`, `tools.mjs` and `lib/` are the shipped artifacts. The npm registry's current latest is 0.2.7; the local 0.2.17 has not been published yet (waiting on npm), so the npm channel installs 0.2.7.
+   > Pin `@0.2.7`: a bare `add dsh-phocinae` can resolve to an older build while pnpm's `minimumReleaseAge` window holds a fresh release back. No build step — `index.mjs`, `tools.mjs` and `lib/` are the shipped artifacts. The npm registry's current latest is 0.2.7; the local 0.2.18 has not been published yet (waiting on npm), so the npm channel installs 0.2.7.
 
 2. **Minimal config** (the bundle patch already inserts a row, so the defaults work; spell it out like this if you prefer):
 

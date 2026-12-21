@@ -73,7 +73,7 @@ dsh plugin --profile <name> add dsh-phocinae
    dsh plugin --profile web add ./dsh-phocinae-<version>.tgz      # tarball चैनल: npm pack के बाद
    ```
 
-   > `@0.2.7` पिन करें: बिना संस्करण वाला `add dsh-phocinae` pnpm की `minimumReleaseAge` विंडो में पुरानी बिल्ड पर जा सकता है। कोई बिल्ड चरण नहीं — `index.mjs`, `tools.mjs` और `lib/` ही प्रकाशित आर्टिफ़ैक्ट हैं। npm registry का वर्तमान latest 0.2.7 है; स्थानीय 0.2.17 अभी प्रकाशित नहीं हुआ (npm की प्रतीक्षा), इसलिए npm चैनल 0.2.7 इंस्टॉल करता है।
+   > `@0.2.7` पिन करें: बिना संस्करण वाला `add dsh-phocinae` pnpm की `minimumReleaseAge` विंडो में पुरानी बिल्ड पर जा सकता है। कोई बिल्ड चरण नहीं — `index.mjs`, `tools.mjs` और `lib/` ही प्रकाशित आर्टिफ़ैक्ट हैं। npm registry का वर्तमान latest 0.2.7 है; स्थानीय 0.2.18 अभी प्रकाशित नहीं हुआ (npm की प्रतीक्षा), इसलिए npm चैनल 0.2.7 इंस्टॉल करता है।
 
 2. **न्यूनतम कॉन्फ़िगरेशन** (bundle patch पहले से एक पंक्ति जोड़ता है, इसलिए डिफ़ॉल्ट काम करते हैं; स्पष्ट लिखना हो तो ऐसे):
 
