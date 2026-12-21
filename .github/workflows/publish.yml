@@ -20,7 +20,7 @@ jobs:
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: '22'
+          node-version: 24
           # No registry-url: it writes //registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}
           # into .npmrc, and an empty bearer token makes the registry answer 404 on
           # PUT instead of letting npm perform the OIDC trusted-publishing exchange.

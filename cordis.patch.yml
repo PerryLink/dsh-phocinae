@@ -5,7 +5,7 @@
 # Every key below has a documented default in lib/config.mjs, so this file can be
 # reduced to `enabled: true` and the plugin still works.
 - insert:
-    - id: phocinae
+    - id: perrylink-phocinae
       name: dsh-phocinae
       config:
         # Local Phocinae decision service. Loopback is enforced: the decision
