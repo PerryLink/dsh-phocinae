@@ -1,3 +1,4 @@
 minimumReleaseAgeExclude:
+  - '@deepseek-ai/*'
   - '@deepseek-ai/cordis@4.2.1'
   - '@deepseek-ai/cosmokit@1.10.1'
