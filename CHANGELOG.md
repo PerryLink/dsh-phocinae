@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.21] - 2026-12-26
+
+- Startup: add an opt-in, non-blocking reachability probe for the local `phocinae-server` that warns with actionable guidance when the service is down.
+- Tools/docs: disclose the `Phocinae-Largha-150M-v1` encoder window (`max_len=512`) in tool descriptions, parameter text and the `phocinae` skill; add protocol/type helpers and regression tests.
+- CI: move the publish workflow's `setup-node` action to the pinned v7 revision (Node 24 and npm >= 11.5.1) for OIDC compliance.
+
 ## [0.2.20] - 2026-12-24
 
 - Compatibility: align with DeepSeek Harness 0.4.0-alpha.1 (`dsh-v0.4.0-alpha.1`); refresh devDependencies/toolchain pins, append-only peer/engines clauses, and the five-language README verification stamps.
