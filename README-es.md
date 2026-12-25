@@ -9,7 +9,7 @@
 ![dsh-phocinae registrado en la interfaz web de DeepSeek Harness](docs/assets/dsh-phocinae-plugins-card-2026-12-13.png)
 
 <!-- automd:compat -->
-DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Cordis ID `perrylink-phocinae`
+DSH `>=0.3.0-rc.4 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Cordis ID `perrylink-phocinae`
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -87,7 +87,7 @@ Todos los ajustes se configuran en `cordis.patch.yml`; consulta [docs/configurat
 
 ## Compatibilidad
 
-- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.4.0-0`
+- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.5.0-0`
 - **Node.js**: `>=24.9.0 <25`
 - **Cordis ID**: `perrylink-phocinae`
 - **Backend de inferencia**: `phocinae-server` local sirviendo `/v1/systemone` con `Phocinae-Largha-150M-v1`

@@ -9,7 +9,7 @@
 ![DeepSeek Harness वेब UI में पंजीकृत dsh-phocinae](docs/assets/dsh-phocinae-plugins-card-2026-12-13.png)
 
 <!-- automd:compat -->
-DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Cordis ID `perrylink-phocinae`
+DSH `>=0.3.0-rc.4 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Cordis ID `perrylink-phocinae`
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -87,7 +87,7 @@ plugins:
 
 ## संगतता
 
-- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.4.0-0`
+- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.5.0-0`
 - **Node.js**: `>=24.9.0 <25`
 - **Cordis ID**: `perrylink-phocinae`
 - **इन्फरेंस बैकएंड**: `Phocinae-Largha-150M-v1` के साथ `/v1/systemone` सर्व करने वाला स्थानीय `phocinae-server`

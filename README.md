@@ -9,7 +9,7 @@
 ![dsh-phocinae 在 DeepSeek Harness 插件界面中的注册卡片](docs/assets/dsh-phocinae-plugins-card-2026-12-13.png)
 
 <!-- automd:compat -->
-DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Cordis ID `perrylink-phocinae`
+DSH `>=0.3.0-rc.4 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Cordis ID `perrylink-phocinae`
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -87,7 +87,7 @@ plugins:
 
 ## 兼容性
 
-- **DeepSeek Harness**：`>=0.3.0-rc.4 <0.4.0-0`
+- **DeepSeek Harness**：`>=0.3.0-rc.4 <0.5.0-0`
 - **Node.js**：`>=24.9.0 <25`
 - **插件标识**：Cordis ID `perrylink-phocinae`
 - **推理后端**：本地运行的 `phocinae-server`（兼容 `/v1/systemone` 接口与 `Phocinae-Largha-150M-v1` 模型）
