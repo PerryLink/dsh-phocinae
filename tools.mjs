@@ -57,7 +57,9 @@ const ASK_PARAMETERS = {
       type: 'string',
       description:
         'The full decision context, verbatim. Do not paraphrase, summarise, or drop ' +
-        'constraints — wording changes can flip the verdict, and the model has no other input.',
+        'constraints — wording changes can flip the verdict, and the model has no other input. ' +
+        'Encoder window is max_len=512 tokens; inputs beyond 512 tokens are truncated by the model, ' +
+        'so keep critical constraints concise and front-loaded.',
     },
     questions: {
       type: 'array',
@@ -160,11 +162,12 @@ export function createTools(config, logger, environment = {}) {
     name: 'phocinae_ask',
     description:
       'Make structured decisions with the local Phocinae decision model ' +
-      '(Phocinae-Largha-150M-v1): yes/no judgements, single-choice picks, and 2-10 ' +
+      '(Phocinae-Largha-150M-v1, encoder max_len=512 tokens): yes/no judgements, single-choice picks, and 2-10 ' +
       'scores — one forward pass each, on your own machine, no text generation. Use it ' +
       'for repeatable, thresholdable checks such as approval pre-screening, triage, ' +
       'routing, risk scoring, and batch classification. Do not use it to write, ' +
-      'summarise, or answer knowledge questions. Every result carries a calibrated ' +
+      'summarise, or answer knowledge questions, or feed long contexts beyond max_len=512 tokens ' +
+      '(excess tokens are truncated). Every result carries a calibrated ' +
       'confidence and an `escalate` flag; when `escalate` is true the answer is the ' +
       "model's best guess and a larger model should decide instead.",
     parameters: ASK_PARAMETERS,
@@ -209,7 +212,8 @@ export function createTools(config, logger, environment = {}) {
   const gateTool = {
     name: 'phocinae_gate',
     description:
-      'Ask the local Phocinae decision model whether one command or action should run, be ' +
+      'Ask the local Phocinae decision model (Phocinae-Largha-150M-v1, encoder max_len=512 tokens) ' +
+      'whether one command or action should run, be ' +
       "reviewed by a human, or be blocked. Returns allow / ask / deny with the model's " +
       'confidence. The same judgement drives the automatic pre-execute approval gate; call ' +
       'this tool to check an action you are about to take, without running it.',

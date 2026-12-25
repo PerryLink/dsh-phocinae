@@ -61,6 +61,8 @@ export interface PhocinaeConfig {
   maxStateChars?: number
   /** Permutation-average choice questions (4x forwards). Default false. */
   permuteChoice?: boolean
+  /** Probe local `phocinae-server` reachability on startup (non-blocking). Default false (true in bundle patch). */
+  startupCheck?: boolean
   /** Permit a non-loopback `endpoint`. Default false. */
   allowRemoteEndpoint?: boolean
   gate?: {
@@ -144,12 +146,23 @@ export declare class PhocinaeError extends Error {
 export declare const TOOL_NAMES: readonly ['phocinae_ask', 'phocinae_gate']
 export declare const PLUGIN_ID: 'phocinae'
 export declare const BUNDLE_NAME: 'dsh-phocinae'
+export declare const MAX_ENCODER_TOKENS: 512
 export declare const DEFAULTS: Readonly<{
   endpoint: string
   model: string
   timeoutMs: number
   escalateAt: number
 }>
+
+/** Result of a non-throwing `phocinae-server` reachability probe. */
+export interface PhocinaeServerCheckResult {
+  readonly reachable: boolean
+  readonly status: number | null
+  readonly endpoint: string
+  readonly healthUrl: string
+  readonly error: string | null
+  readonly guidance: string | null
+}
 
 /** Resolve and validate a partial configuration; throws `PhocinaeError` on an illegal value. */
 export declare function resolveConfig(raw?: PhocinaeConfig): Readonly<Required<PhocinaeConfig>>
@@ -184,6 +197,15 @@ export declare function resolveDecision(input: {
 /** Translate a verdict into the harness `PreToolDecision`. */
 export declare function toPreToolDecision(result: GateVerdict): unknown
 
+/** Derive the `/health` probe URL from the configured `/v1/systemone` endpoint. */
+export declare function deriveHealthEndpoint(endpoint: string): string
+
+/** Non-throwing pre-start reachability check for `phocinae-server`. */
+export declare function checkPhocinaeServer(
+  config: Readonly<Pick<Required<PhocinaeConfig>, 'endpoint'>> & { timeoutMs?: number },
+  options?: { timeoutMs?: number; fetchImpl?: typeof fetch },
+): Promise<PhocinaeServerCheckResult>
+
 /**
  * Apply the plugin to a host context.
  *
@@ -194,6 +216,8 @@ export default function apply(ctx: unknown, config?: PhocinaeConfig): Readonly<{
   id: 'phocinae'
   bundle: 'dsh-phocinae'
   tools: readonly string[]
+  skill: string
   gateEnabled: boolean
   config: Readonly<Required<PhocinaeConfig>>
+  checkServer: (options?: { timeoutMs?: number; fetchImpl?: typeof fetch }) => Promise<PhocinaeServerCheckResult>
 }>

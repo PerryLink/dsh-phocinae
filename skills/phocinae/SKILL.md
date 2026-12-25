@@ -47,8 +47,8 @@ Three rules decide whether the answer is worth anything:
    and wording sensitivity is real, and a rewritten state is a different question.
 2. **Put the candidate text in `options`.** A `choice` question is only as good as
    its option strings — prefer `"human_review: queue this for a human"` over
-   `"2"`. Long options are truncated by the encoder, so lead with the
-   distinguishing words.
+   `"2"`. The encoder window is `max_len=512` tokens (longer inputs and options
+   are truncated), so keep state concise and lead with the distinguishing words.
 3. **Set `threshold` deliberately** on `noul` questions. It is the probability at
    which the answer flips to `true`; the default of 0.5 is a coin flip's edge, not
    a considered cut.

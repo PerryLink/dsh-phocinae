@@ -24,6 +24,7 @@ import {
   DEFAULT_MODEL,
   DEFAULT_TIMEOUT_MS,
   GATE_ACTIONS,
+  MAX_ENCODER_TOKENS,
 } from './lib/constants.mjs'
 import { resolveConfig, toolMatches } from './lib/config.mjs'
 import { ERROR_CODES, PhocinaeError } from './lib/errors.mjs'
@@ -36,9 +37,11 @@ import {
 } from './lib/guard.mjs'
 import {
   QUESTION_INSTRUCTIONS,
+  checkPhocinaeServer,
   clampState,
   coerceAnswer,
   decide,
+  deriveHealthEndpoint,
   postSystemOne,
   readAnswer,
   readConfidence,
@@ -64,6 +67,7 @@ export const DEFAULTS = Object.freeze({
 export {
   GATE_ACTIONS,
   GATE_REASONS,
+  MAX_ENCODER_TOKENS,
   ERROR_CODES,
   PhocinaeError,
   QUESTION_INSTRUCTIONS,
@@ -72,9 +76,11 @@ export {
   resolveConfig,
   toolMatches,
   // protocol helpers, exported for embedding and for tests
+  checkPhocinaeServer,
   clampState,
   coerceAnswer,
   decide,
+  deriveHealthEndpoint,
   postSystemOne,
   readAnswer,
   readConfidence,
@@ -136,6 +142,20 @@ export function apply(ctx, rawConfig = {}) {
     logger.warn?.('phocinae: context has no event bus — the approval gate is inactive')
   }
 
+  const checkServer = (options) => checkPhocinaeServer(config, options)
+  if (config.startupCheck) {
+    // Non-blocking startup reachability check: never fails plugin load, but
+    // warns immediately if local phocinae-server is not listening.
+    void checkServer().then((status) => {
+      if (!status.reachable && logger) {
+        logger.warn?.(
+          `phocinae: local phocinae-server not detected at ${status.endpoint} ` +
+          `(${status.error ?? 'unreachable'}). ${status.guidance}`,
+        )
+      }
+    })
+  }
+
   return Object.freeze({
     id: PLUGIN_ID,
     bundle: BUNDLE_NAME,
@@ -143,6 +163,7 @@ export function apply(ctx, rawConfig = {}) {
     skill: SKILL_NAME,
     gateEnabled: config.gate.enabled && config.gate.mode !== 'off',
     config,
+    checkServer,
   })
 }
 

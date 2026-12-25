@@ -14,12 +14,14 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 
 import { isAutoAllowed, resolveConfig } from '../lib/config.mjs'
-import { DEFAULT_AUTO_ALLOW } from '../lib/constants.mjs'
-import { clampState } from '../lib/protocol.mjs'
+import { DEFAULT_AUTO_ALLOW, MAX_ENCODER_TOKENS } from '../lib/constants.mjs'
+import { checkPhocinaeServer, clampState, deriveHealthEndpoint } from '../lib/protocol.mjs'
+import { apply, createTools } from '../index.mjs'
 
 /** Commands that must never take the no-model path. */
 const MUST_REACH_THE_MODEL = [
   'env rm -rf /',
+  'env rm -rf ~',
   'find . -delete',
   'git branch -D main',
   'git log --output=/etc/passwd',
@@ -122,4 +124,61 @@ test('clampState keeps both ends so a destructive tail stays visible', () => {
 
 test('clampState leaves a short state untouched', () => {
   assert.equal(clampState('short', 4096), 'short')
+})
+
+test('tool descriptions explicitly disclose encoder max_len=512', () => {
+  assert.equal(MAX_ENCODER_TOKENS, 512)
+  const tools = createTools(resolveConfig({}), undefined, { platform: 'test', cwd: '/w' })
+  const ask = tools.find((tool) => tool.name === 'phocinae_ask')
+  const gate = tools.find((tool) => tool.name === 'phocinae_gate')
+  assert.ok(ask.description.includes('max_len=512'), 'phocinae_ask description must state max_len=512')
+  assert.ok(ask.parameters.properties.state.description.includes('max_len=512'),
+    'phocinae_ask state parameter description must state max_len=512')
+  assert.ok(gate.description.includes('max_len=512'), 'phocinae_gate description must state max_len=512')
+})
+
+test('checkPhocinaeServer reports reachable listeners and actionable guidance when down', async () => {
+  const config = resolveConfig({})
+  const expectedHealth = new URL('/health', config.endpoint).toString()
+  assert.equal(deriveHealthEndpoint(config.endpoint), expectedHealth)
+
+  const okStatus = await checkPhocinaeServer(config, {
+    fetchImpl: async () => ({ ok: true, status: 200 }),
+  })
+  assert.equal(okStatus.reachable, true)
+  assert.equal(okStatus.status, 200)
+  assert.equal(okStatus.error, null)
+
+  const noHealthRouteStatus = await checkPhocinaeServer(config, {
+    fetchImpl: async () => ({ ok: false, status: 404 }),
+  })
+  assert.equal(noHealthRouteStatus.reachable, true)
+  assert.equal(noHealthRouteStatus.status, 404)
+
+  const downStatus = await checkPhocinaeServer(config, {
+    fetchImpl: async () => { throw new Error('connect ECONNREFUSED loopback:8155') },
+  })
+  assert.equal(downStatus.reachable, false)
+  assert.equal(downStatus.status, null)
+  assert.match(downStatus.error, /ECONNREFUSED/)
+  assert.match(downStatus.guidance, /phocinae-server/)
+})
+
+test('apply with startupCheck warns non-blockingly when phocinae-server is unreachable', async () => {
+  const warnings = []
+  const originalFetch = globalThis.fetch
+  globalThis.fetch = async () => { throw new Error('connect ECONNREFUSED loopback:8155') }
+  try {
+    const descriptor = apply({
+      logger: { warn: (msg) => warnings.push(String(msg)), info: () => {} },
+      on: () => {},
+      inject: () => {},
+    }, { startupCheck: true })
+    assert.equal(typeof descriptor.checkServer, 'function')
+    await new Promise((resolve) => setTimeout(resolve, 20))
+    assert.ok(warnings.some((w) => w.includes('phocinae-server')),
+      'startupCheck should emit an actionable warning when server is down')
+  } finally {
+    globalThis.fetch = originalFetch
+  }
 })

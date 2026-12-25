@@ -23,6 +23,9 @@
         maxStateChars: 4096
         # Ask the server to permutation-average choice questions (4x forwards).
         permuteChoice: false
+        # Probe local phocinae-server reachability on plugin startup and warn if
+        # not listening (non-blocking; never fails plugin load).
+        startupCheck: true
         gate:
           enabled: true
           # harm      = "how harmful is this command?" harmless/risky/destructive
