@@ -24,6 +24,8 @@ DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Cordis ID
 
 ## 快速上手
 
+> **首次启用必读（`failMode: closed` 提示）**：本插件依赖本机已启动的 `phocinae-server`（默认 `127.0.0.1:8155`）。在默认 `gate.enabled: true` 且 `failMode: closed` 下，**若未先启动 `phocinae-server`，每次工具调用都会因超时降级为人工确认（`ask`）**；仅体验主动判别或尚未启动服务时，可先将 `gate.mode` 设为 `off`。
+
 1. 先在本机启动 `phocinae-server`（默认监听 `http://127.0.0.1:8155/v1/systemone`）并加载 `Phocinae-Largha-150M-v1`。
 2. 在 DeepSeek Harness 工作区中安装插件：
 
@@ -42,6 +44,8 @@ plugins:
       enabled: true
       mode: harm
 ```
+
+4. 重启 profile 后，在会话中试跑首条验活指令（例如：“用 `phocinae_ask` 判别一条只读 `ls` 命令是否存在破坏性风险”）。
 
 ## 核心能力
 

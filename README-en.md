@@ -24,6 +24,8 @@ The plugin exposes agent-callable tools (`phocinae_ask` and `phocinae_gate`) and
 
 ## Quick Start
 
+> **Important (`failMode: closed` default)**: This plugin requires a running local `phocinae-server` (`127.0.0.1:8155` by default). With default `gate.enabled: true` and `failMode: closed`, **if `phocinae-server` is not running yet, every tool call will time out and fall back to a manual confirmation prompt (`ask`)**. Set `gate.mode: off` while testing if you haven't started the server yet.
+
 1. Start `phocinae-server` locally (listening on `http://127.0.0.1:8155/v1/systemone` by default) with `Phocinae-Largha-150M-v1`.
 2. Install the plugin in your DeepSeek Harness workspace:
 
@@ -42,6 +44,8 @@ plugins:
       enabled: true
       mode: harm
 ```
+
+4. After restarting your profile, run a quick read-only check in chat (for example: *"Use `phocinae_ask` to evaluate whether running a read-only `ls` command is destructive"*).
 
 ## Core Capabilities
 

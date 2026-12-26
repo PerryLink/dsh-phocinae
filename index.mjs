@@ -121,13 +121,23 @@ export function apply(ctx, rawConfig = {}) {
     // The skill rides the same waiting pattern: a host without a skill registry
     // is not an error, the tools and the gate are unaffected.
     ctx.inject(['skills'], (skillCtx) => {
-      skillCtx.skills.register(createSkill())
+      if (typeof skillCtx.effect === 'function') {
+        skillCtx.effect(() => skillCtx.skills.register(createSkill()))
+      } else {
+        skillCtx.skills.register(createSkill())
+      }
     })
   } else if (ctx?.tools && typeof ctx.tools.register === 'function') {
     // Already scoped to the service registries (tests, or a host that hands them
     // in directly). No probe of undeclared names, so this cannot throw.
     for (const definition of tools) ctx.tools.register(definition)
-    if (ctx.skills && typeof ctx.skills.register === 'function') ctx.skills.register(createSkill())
+    if (ctx.skills && typeof ctx.skills.register === 'function') {
+      if (typeof ctx.effect === 'function') {
+        ctx.effect(() => ctx.skills.register(createSkill()))
+      } else {
+        ctx.skills.register(createSkill())
+      }
+    }
   } else if (logger) {
     logger.warn?.(
       'phocinae: no tool registry on this context — the approval gate is active, ' +
