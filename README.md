@@ -9,7 +9,7 @@
 ![dsh-phocinae 在 DeepSeek Harness 插件界面中的注册卡片](docs/assets/dsh-phocinae-plugins-card-2026-12-13.png)
 
 <!-- automd:compat -->
-DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Cordis ID `perrylink-phocinae`
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Cordis ID `perrylink-phocinae`
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -46,6 +46,11 @@ plugins:
 ```
 
 4. 重启 profile 后，在会话中试跑首条验活指令（例如：“用 `phocinae_ask` 判别一条只读 `ls` 命令是否存在破坏性风险”）。
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -91,7 +96,7 @@ plugins:
 
 ## 兼容性
 
-- **DeepSeek Harness**：`>=0.4.0-alpha.1 <0.5.0-0`
+- **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`
 - **Node.js**：`>=24.9.0 <25`
 - **插件标识**：Cordis ID `perrylink-phocinae`
 - **推理后端**：本地运行的 `phocinae-server`（兼容 `/v1/systemone` 接口与 `Phocinae-Largha-150M-v1` 模型）

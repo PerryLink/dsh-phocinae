@@ -67,7 +67,8 @@
     "approval-gate",
     "escalation",
     "tool-routing",
-    "local-inference"
+    "local-inference",
+    "perrylink"
   ],
   "engines": {
     "node": ">=24.9.0 <25",

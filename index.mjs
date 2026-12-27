@@ -152,11 +152,21 @@ export function apply(ctx, rawConfig = {}) {
     logger.warn?.('phocinae: context has no event bus — the approval gate is inactive')
   }
 
-  const checkServer = (options) => checkPhocinaeServer(config, options)
-  if (config.startupCheck) {
+  let fiber
+  try {
+    fiber = ctx?.fiber
+  } catch {
+    fiber = undefined
+  }
+  const checkServer = (options) => checkPhocinaeServer(config, {
+    ...(fiber?.signal ? { signal: fiber.signal } : {}),
+    ...(options ?? {}),
+  })
+  if (config.startupCheck && !fiber?.signal?.aborted) {
     // Non-blocking startup reachability check: never fails plugin load, but
     // warns immediately if local phocinae-server is not listening.
-    void checkServer().then((status) => {
+    const checkTask = checkServer().then((status) => {
+      if (fiber?.signal?.aborted) return
       if (!status.reachable && logger) {
         logger.warn?.(
           `phocinae: local phocinae-server not detected at ${status.endpoint} ` +
@@ -164,6 +174,11 @@ export function apply(ctx, rawConfig = {}) {
         )
       }
     })
+    if (typeof fiber?.task === 'function') {
+      fiber.task(checkTask)
+    } else {
+      void checkTask
+    }
   }
 
   return Object.freeze({
