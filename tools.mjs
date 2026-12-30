@@ -191,6 +191,7 @@ export function createTools(config, logger, environment = {}) {
         return [{ type: 'text', text: `${header}\n${lines.join('\n')}` }]
       },
     },
+    isConcurrencySafe: () => true,
     async execute(args, exec) {
       const result = await decide(args, config)
       if (logger && exec?.signal?.aborted) {
@@ -234,6 +235,7 @@ export function createTools(config, logger, environment = {}) {
         }]
       },
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const result = await decideToolCall({
         toolName: typeof args.toolName === 'string' && args.toolName !== ''

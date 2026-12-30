@@ -104,7 +104,17 @@ export {
  * @param rawConfig - deployment configuration (already merged by the loader)
  * @returns the plugin descriptor, for diagnostics and tests
  */
+function readFiber(target) {
+  try {
+    return target?.fiber
+  } catch {
+    return undefined
+  }
+}
+
 export function apply(ctx, rawConfig = {}) {
+  const fiber = readFiber(ctx)
+  if (fiber?.isDisposed || fiber?.signal?.aborted) return
   const config = resolveConfig(rawConfig ?? {})
   const logger = ctx?.logger
   const environment = {
@@ -113,16 +123,35 @@ export function apply(ctx, rawConfig = {}) {
   }
 
   const tools = createTools(config, logger, environment)
+  const registerTools = (targetCtx) => {
+    const mount = () => {
+      const disposers = tools.map((definition) => targetCtx.tools.register(definition))
+      return () => {
+        for (let i = disposers.length - 1; i >= 0; i--) {
+          if (typeof disposers[i] === 'function') disposers[i]()
+        }
+      }
+    }
+    if (typeof targetCtx.effect === 'function') {
+      targetCtx.effect(mount, 'dsh-phocinae: tools')
+    } else {
+      mount()
+    }
+  }
 
   if (typeof ctx?.inject === 'function') {
     ctx.inject(['tools'], (toolCtx) => {
-      for (const definition of tools) toolCtx.tools.register(definition)
+      const tf = readFiber(toolCtx)
+      if (tf?.isDisposed || tf?.signal?.aborted) return
+      registerTools(toolCtx)
     })
     // The skill rides the same waiting pattern: a host without a skill registry
     // is not an error, the tools and the gate are unaffected.
     ctx.inject(['skills'], (skillCtx) => {
+      const sf = readFiber(skillCtx)
+      if (sf?.isDisposed || sf?.signal?.aborted) return
       if (typeof skillCtx.effect === 'function') {
-        skillCtx.effect(() => skillCtx.skills.register(createSkill()))
+        skillCtx.effect(() => skillCtx.skills.register(createSkill()), 'dsh-phocinae: skill')
       } else {
         skillCtx.skills.register(createSkill())
       }
@@ -130,10 +159,10 @@ export function apply(ctx, rawConfig = {}) {
   } else if (ctx?.tools && typeof ctx.tools.register === 'function') {
     // Already scoped to the service registries (tests, or a host that hands them
     // in directly). No probe of undeclared names, so this cannot throw.
-    for (const definition of tools) ctx.tools.register(definition)
+    registerTools(ctx)
     if (ctx.skills && typeof ctx.skills.register === 'function') {
       if (typeof ctx.effect === 'function') {
-        ctx.effect(() => ctx.skills.register(createSkill()))
+        ctx.effect(() => ctx.skills.register(createSkill()), 'dsh-phocinae: skill')
       } else {
         ctx.skills.register(createSkill())
       }
@@ -146,27 +175,23 @@ export function apply(ctx, rawConfig = {}) {
   }
 
   if (typeof ctx?.on === 'function') {
-    ctx.on('tools/pre-execute', createPreExecuteGate(config, logger, environment.platform,
-      environment.cwd))
+    const preExecuteGate = createPreExecuteGate(config, logger, environment.platform, environment.cwd)
+    ctx.on('tools/pre-execute', (exec, next) => (
+      fiber?.isDisposed || fiber?.signal?.aborted ? next() : preExecuteGate(exec, next)
+    ))
   } else if (logger) {
     logger.warn?.('phocinae: context has no event bus — the approval gate is inactive')
   }
 
-  let fiber
-  try {
-    fiber = ctx?.fiber
-  } catch {
-    fiber = undefined
-  }
   const checkServer = (options) => checkPhocinaeServer(config, {
     ...(fiber?.signal ? { signal: fiber.signal } : {}),
     ...(options ?? {}),
   })
-  if (config.startupCheck && !fiber?.signal?.aborted) {
+  if (config.startupCheck && !fiber?.isDisposed && !fiber?.signal?.aborted) {
     // Non-blocking startup reachability check: never fails plugin load, but
     // warns immediately if local phocinae-server is not listening.
     const checkTask = checkServer().then((status) => {
-      if (fiber?.signal?.aborted) return
+      if (fiber?.isDisposed || fiber?.signal?.aborted) return
       if (!status.reachable && logger) {
         logger.warn?.(
           `phocinae: local phocinae-server not detected at ${status.endpoint} ` +

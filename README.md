@@ -9,7 +9,7 @@
 ![dsh-phocinae 在 DeepSeek Harness 插件界面中的注册卡片](docs/assets/dsh-phocinae-plugins-card-2026-12-13.png)
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · Cordis ID `perrylink-phocinae`
+DSH `>=0.4.0-rc.1 <0.5.0-0`（已适配 `0.4.1-alpha.1` PTC 默认模式） · Node `^24.22.3 || >=26.13.1` · Apache-2.0 · Cordis ID `perrylink-phocinae`
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -96,8 +96,8 @@ plugins:
 
 ## 兼容性
 
-- **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**：`>=24.9.0 <25 || >=26.13.1`
+- **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`（已适配 `0.4.1-alpha.1` PTC 默认模式）
+- **Node.js**：`^24.22.3 || >=26.13.1`
 - **插件标识**：Cordis ID `perrylink-phocinae`
 - **推理后端**：本地运行的 `phocinae-server`（兼容 `/v1/systemone` 接口与 `Phocinae-Largha-150M-v1` 模型）
 
@@ -132,3 +132,4 @@ npm test
 本项目基于 [Apache-2.0](LICENSE) 许可证开源；后端模型 [`Phocinae-Largha-150M-v1`](https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1) 遵循其上游独立许可证。
 
 <!-- automd:footer -->
+<!-- /automd:footer -->
