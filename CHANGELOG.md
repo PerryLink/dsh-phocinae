@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.2.24] - 2027-01-02
+
+- Docs: standardize the 11-language READMEs, market docs, and documentation gate.
+- Release: patch version bump.
+
 ## [0.2.21] - 2026-12-26
 
 - Startup: add an opt-in, non-blocking reachability probe for the local `phocinae-server` that warns with actionable guidance when the service is down.
