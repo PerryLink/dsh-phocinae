@@ -24,6 +24,11 @@ jobs:
           # No registry-url: it writes //registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}
           # into .npmrc, and an empty bearer token makes the registry answer 404 on
           # PUT instead of letting npm perform the OIDC trusted-publishing exchange.
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+        with:
+          version: 11.7.0
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
 
       - name: Unit and contract tests
         run: npm test
