@@ -31,10 +31,23 @@ import { fileURLToPath } from 'node:url'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const SOURCE = 'README.md'
-const TRANSLATIONS = ['README-en.md', 'README-es.md', 'README-pt.md', 'README-hi.md']
+const TRANSLATIONS = [
+  'README-zh-TW.md',
+  'README-en.md',
+  'README-ja.md',
+  'README-ko.md',
+  'README-hi.md',
+  'README-es.md',
+  'README-pt.md',
+  'README-fr.md',
+  'README-de.md',
+  'README-ru.md',
+]
 
-const SWITCHER = '[简体中文](README.md) · [English](README-en.md) · '
-  + '[Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)'
+const SWITCHER = '[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · '
+  + '[日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · '
+  + '[Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · '
+  + '[Deutsch](README-de.md) · [Русский](README-ru.md)'
 
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8')
 

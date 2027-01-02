@@ -2,14 +2,14 @@
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
-[简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 **Una capa de decisión local no generativa y compuerta de seguridad previa a la ejecución para DeepSeek Harness — impulsada por `phocinae-server` (`Phocinae-Largha-150M-v1`) con confianza calibrada.**
 
 ![dsh-phocinae registrado en la interfaz web de DeepSeek Harness](docs/assets/dsh-phocinae-plugins-card-2026-12-13.png)
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · Cordis ID `perrylink-phocinae`
+DSH `>=0.4.0-rc.1 <0.5.0-0` (compatible con `0.4.1-alpha.1` PTC) · Node `^24.22.3 || >=26.13.1` · Apache-2.0 · Cordis ID `perrylink-phocinae`
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -42,6 +42,12 @@ plugins:
       enabled: true
       mode: harm
 ```
+
+4. Tras reiniciar tu perfil, prueba una comprobación rápida de solo lectura con `phocinae_ask`.
+
+### Instalar desde DSH Desktop Market
+
+Todos los plugins de PerryLink están disponibles en DSH Desktop Market mediante **Market → Sources → Add Source** con el catálogo `catalog-source.json` de PerryLink.
 
 ## Capacidades principales
 
